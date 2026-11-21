@@ -1,0 +1,2016 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes" />
+  <title>WaterFalls Event Center & Kitchen | Luxury Venue in Ikeja, Lagos</title>
+  <meta name="description" content="Premier indoor & outdoor event venue and culinary kitchen in Ikeja, Lagos. Host weddings, conferences, and parties with on-site catering and 1,000 capacity." />
+  
+  <!-- Google Fonts: Playfair Display (serif) & Plus Jakarta Sans (sans) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Plus+Jakarta+Sans:wght@300..800&display=swap" rel="stylesheet" />
+  
+  <!-- Local compiled Tailwind CSS v4 (no CDN) -->
+  <link href="/src/output.css" rel="stylesheet" />
+  
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  
+  <!-- Custom micro-interactions & glassmorphism refinements -->
+  <style>
+    /* Smooth scrolling for anchor links */
+    html {
+      scroll-behavior: smooth;
+    }
+    /* Glassmorphism navbar base */
+    .glass-nav {
+      background: rgba(15, 23, 42, 0.75);
+      backdrop-filter: blur(16px) saturate(180%);
+      -webkit-backdrop-filter: blur(16px) saturate(180%);
+      border-bottom: 1px solid rgba(212, 175, 55, 0.15);
+    }
+    /* Gold accent hover for nav links */
+    .nav-link {
+      position: relative;
+      transition: color 0.25s ease;
+    }
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0%;
+      height: 2px;
+      background-color: #D4AF37;
+      transition: width 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+    .nav-link:hover::after {
+      width: 100%;
+    }
+    /* Mobile menu transition */
+    .mobile-menu {
+      transform: translateX(100%);
+      transition: transform 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+    .mobile-menu.open {
+      transform: translateX(0);
+    }
+    /* Hero CTA shimmer */
+    .btn-shimmer {
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .btn-shimmer::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+      transition: left 0.5s ease;
+    }
+    .btn-shimmer:hover::before {
+      left: 100%;
+    }
+    .btn-shimmer:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 24px -8px rgba(212, 175, 55, 0.3);
+    }
+    /* Trust badge subtle pulse */
+    @keyframes softPulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.85; }
+    }
+    .trust-badge {
+      animation: softPulse 3s infinite ease-in-out;
+    }
+  </style>
+</head>
+<body class="font-sans bg-cream text-navy antialiased">
+
+  <!-- ============================================================
+       SECTION 1: STICKY GLASSMORPHISM NAVBAR + FULL-SCREEN HERO
+       ============================================================ -->
+
+  <!-- NAVBAR -->
+  <header class="fixed top-0 left-0 w-full z-50 glass-nav transition-all duration-300">
+    <nav class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 flex items-center justify-between h-20 md:h-24">
+      
+      <!-- Logo / Brand -->
+      <a href="#" class="flex flex-col leading-tight group">
+        <span class="font-serif text-xl md:text-2xl font-bold text-cream tracking-tight">
+          WaterFalls<span class="text-gold">.</span>
+        </span>
+        <span class="text-[10px] md:text-xs uppercase tracking-[0.25em] text-gold/80 font-medium">
+          Event Center & Kitchen
+        </span>
+      </a>
+
+      <!-- Desktop Navigation Links -->
+      <div class="hidden lg:flex items-center space-x-8 text-sm font-medium tracking-wide text-cream/90">
+        <a href="#venues" class="nav-link">Venues</a>
+        <a href="#catering" class="nav-link">Catering</a>
+        <a href="#gallery" class="nav-link">Gallery</a>
+        <a href="#contact" class="nav-link">Contact</a>
+      </div>
+
+      <!-- Desktop CTA + Mobile Hamburger -->
+      <div class="flex items-center space-x-4">
+        <!-- Check Availability CTA -->
+        <a href="#booking" 
+           class="hidden sm:inline-flex items-center gap-2 bg-gold text-navy font-semibold text-sm px-6 py-3 rounded-full btn-shimmer hover:bg-[#c5a22e] transition-colors duration-300 shadow-lg shadow-gold/20">
+          <span>Check Availability</span>
+          <i data-lucide="arrow-right" class="w-4 h-4"></i>
+        </a>
+
+        <!-- Mobile Hamburger Button -->
+        <button id="menuToggle" 
+                aria-label="Toggle menu" 
+                class="lg:hidden p-2 text-cream focus:outline-none focus:ring-2 focus:ring-gold rounded-md">
+          <i data-lucide="menu" class="w-7 h-7"></i>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Mobile Slide-Out Menu -->
+    <div id="mobileMenu" 
+         class="mobile-menu fixed top-0 right-0 w-72 h-screen bg-navy/95 backdrop-blur-2xl border-l border-gold/20 shadow-2xl z-50 lg:hidden flex flex-col p-8 pt-24">
+      
+      <!-- Close Button -->
+      <button id="menuClose" 
+              aria-label="Close menu" 
+              class="absolute top-6 right-6 p-2 text-cream hover:text-gold transition-colors">
+        <i data-lucide="x" class="w-6 h-6"></i>
+      </button>
+
+      <!-- Mobile Links -->
+      <div class="flex flex-col space-y-6 text-lg font-medium text-cream/90">
+        <a href="#venues" class="mobile-link hover:text-gold transition-colors">Venues</a>
+        <a href="#catering" class="mobile-link hover:text-gold transition-colors">Catering</a>
+        <a href="#gallery" class="mobile-link hover:text-gold transition-colors">Gallery</a>
+        <a href="#contact" class="mobile-link hover:text-gold transition-colors">Contact</a>
+      </div>
+
+      <!-- Mobile CTA -->
+      <a href="#booking" 
+         class="mt-10 inline-flex items-center justify-center gap-2 bg-gold text-navy font-semibold text-base px-6 py-3.5 rounded-full hover:bg-[#c5a22e] transition-colors duration-300 shadow-lg shadow-gold/20">
+        <span>Check Availability</span>
+        <i data-lucide="calendar-check" class="w-5 h-5"></i>
+      </a>
+
+      <!-- Small brand note in mobile menu -->
+      <p class="mt-auto text-xs text-cream/40 tracking-wider">
+        WaterFalls · Ikeja, Lagos
+      </p>
+    </div>
+
+    <!-- Mobile menu overlay (click to close) -->
+    <div id="menuOverlay" class="fixed inset-0 bg-black/50 backdrop-blur-sm z-40 lg:hidden hidden"></div>
+  </header>
+
+  <!-- HERO SECTION -->
+  <section class="relative min-h-screen w-full flex items-center justify-center overflow-hidden">
+    
+    <!-- Background Image with Dark Overlay -->
+    <div class="absolute inset-0 z-0">
+      <img src="https://images.unsplash.com/photo-1519167758481-83f550bb49b3?q=80&w=2070&auto=format&fit=crop" 
+           alt="Luxury event hall with elegant lighting at WaterFalls Event Center Ikeja" 
+           class="w-full h-full object-cover object-center" 
+           loading="eager" />
+      <!-- Gradient overlay for text legibility -->
+      <div class="absolute inset-0 bg-gradient-to-b from-navy/80 via-navy/50 to-navy/90"></div>
+      <!-- Subtle gold radial glow -->
+      <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_rgba(212,175,55,0.08)_0%,_transparent_70%)]"></div>
+    </div>
+
+    <!-- Hero Content -->
+    <div class="relative z-10 max-w-5xl mx-auto px-5 sm:px-8 text-center pt-24 pb-16 md:pt-32 md:pb-24">
+      
+      <!-- Small eyebrow tag -->
+      <span class="inline-block text-gold font-semibold text-xs sm:text-sm uppercase tracking-[0.3em] mb-6 border border-gold/30 px-5 py-2 rounded-full bg-navy/40 backdrop-blur-sm">
+        Ikeja, Lagos · Est. 2018
+      </span>
+
+      <!-- Main Headline -->
+      <h1 class="font-serif text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold text-cream leading-[1.1] mb-6">
+        Where Elegance <br class="hidden sm:block" />
+        <span class="text-gold italic">Meets Celebration</span>
+      </h1>
+
+      <!-- Subheadline -->
+      <p class="text-cream/80 text-base sm:text-lg md:text-xl max-w-2xl mx-auto leading-relaxed mb-10 font-light">
+        Premier indoor & outdoor event venue and culinary kitchen in the heart of Ikeja. 
+        From intimate boardrooms to grand 1,000-guest celebrations — we craft unforgettable moments.
+      </p>
+
+      <!-- Dual CTAs -->
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mb-14">
+        <a href="#booking" 
+           class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-gold text-navy font-bold text-base px-8 py-4 rounded-full btn-shimmer hover:bg-[#c5a22e] transition-all duration-300 shadow-xl shadow-gold/25">
+          <span>Book Your Event</span>
+          <i data-lucide="calendar-check" class="w-5 h-5"></i>
+        </a>
+        <a href="#venues" 
+           class="w-full sm:w-auto inline-flex items-center justify-center gap-2 border-2 border-cream/30 text-cream font-semibold text-base px-8 py-4 rounded-full hover:bg-cream/10 hover:border-gold/60 transition-all duration-300 backdrop-blur-sm">
+          <span>Explore Venues</span>
+          <i data-lucide="arrow-down-right" class="w-5 h-5"></i>
+        </a>
+      </div>
+
+      <!-- Trust Badge: Google Rating + Capacity -->
+      <div class="inline-flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-8 bg-navy/50 backdrop-blur-md border border-gold/20 rounded-2xl sm:rounded-full px-6 py-4 sm:px-10 sm:py-4 trust-badge">
+        
+        <!-- Rating -->
+        <div class="flex items-center gap-2">
+          <div class="flex text-gold">
+            <i data-lucide="star" class="w-4 h-4 fill-gold"></i>
+            <i data-lucide="star" class="w-4 h-4 fill-gold"></i>
+            <i data-lucide="star" class="w-4 h-4 fill-gold"></i>
+            <i data-lucide="star" class="w-4 h-4 fill-gold"></i>
+            <i data-lucide="star-half" class="w-4 h-4 fill-gold"></i>
+          </div>
+          <span class="text-cream font-semibold text-sm">4.5</span>
+          <span class="text-cream/60 text-xs">(188+ Google Reviews)</span>
+        </div>
+
+        <!-- Divider (hidden on mobile) -->
+        <span class="hidden sm:block w-px h-6 bg-gold/30"></span>
+
+        <!-- Capacity -->
+        <div class="flex items-center gap-2">
+          <i data-lucide="users" class="w-4 h-4 text-gold"></i>
+          <span class="text-cream font-semibold text-sm">Up to 1,000</span>
+          <span class="text-cream/60 text-xs">Conference Capacity</span>
+        </div>
+      </div>
+
+      <!-- Small scroll hint (desktop only) -->
+      <div class="hidden md:flex absolute bottom-8 left-1/2 -translate-x-1/2 flex-col items-center gap-2 text-cream/40 text-xs tracking-widest uppercase">
+        <span>Scroll</span>
+        <i data-lucide="chevron-down" class="w-4 h-4 animate-bounce"></i>
+      </div>
+    </div>
+  </section>
+
+  
+  <section id="highlights" class="relative bg-navy py-12 md:py-16 border-y border-gold/10">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
+
+      <!-- Section eyebrow -->
+      <p class="text-center text-gold text-xs sm:text-sm font-semibold uppercase tracking-[0.3em] mb-8">
+        Why WaterFalls
+      </p>
+
+      <!-- Highlights Grid — 6 amenity cards -->
+      <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4 md:gap-6">
+
+        <!-- Card 1 -->
+        <div class="group flex flex-col items-center text-center p-5 rounded-2xl bg-navy/60 border border-gold/10 hover:border-gold/40 hover:bg-navy/80 transition-all duration-300">
+          <div class="w-12 h-12 flex items-center justify-center rounded-full bg-gold/10 text-gold mb-3 group-hover:bg-gold group-hover:text-navy transition-all duration-300">
+            <i data-lucide="chef-hat" class="w-6 h-6"></i>
+          </div>
+          <span class="text-cream font-semibold text-sm">On-Site Kitchen</span>
+          <span class="text-cream/50 text-[11px] mt-1 leading-snug">Fresh catering & grills</span>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="group flex flex-col items-center text-center p-5 rounded-2xl bg-navy/60 border border-gold/10 hover:border-gold/40 hover:bg-navy/80 transition-all duration-300">
+          <div class="w-12 h-12 flex items-center justify-center rounded-full bg-gold/10 text-gold mb-3 group-hover:bg-gold group-hover:text-navy transition-all duration-300">
+            <i data-lucide="car" class="w-6 h-6"></i>
+          </div>
+          <span class="text-cream font-semibold text-sm">100-Car Parking</span>
+          <span class="text-cream/50 text-[11px] mt-1 leading-snug">Secure on-site space</span>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="group flex flex-col items-center text-center p-5 rounded-2xl bg-navy/60 border border-gold/10 hover:border-gold/40 hover:bg-navy/80 transition-all duration-300">
+          <div class="w-12 h-12 flex items-center justify-center rounded-full bg-gold/10 text-gold mb-3 group-hover:bg-gold group-hover:text-navy transition-all duration-300">
+            <i data-lucide="snowflake" class="w-6 h-6"></i>
+          </div>
+          <span class="text-cream font-semibold text-sm">Full AC</span>
+          <span class="text-cream/50 text-[11px] mt-1 leading-snug">Climate controlled halls</span>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="group flex flex-col items-center text-center p-5 rounded-2xl bg-navy/60 border border-gold/10 hover:border-gold/40 hover:bg-navy/80 transition-all duration-300">
+          <div class="w-12 h-12 flex items-center justify-center rounded-full bg-gold/10 text-gold mb-3 group-hover:bg-gold group-hover:text-navy transition-all duration-300">
+            <i data-lucide="zap" class="w-6 h-6"></i>
+          </div>
+          <span class="text-cream font-semibold text-sm">Backup Power</span>
+          <span class="text-cream/50 text-[11px] mt-1 leading-snug">Uninterrupted events</span>
+        </div>
+
+        <!-- Card 5 -->
+        <div class="group flex flex-col items-center text-center p-5 rounded-2xl bg-navy/60 border border-gold/10 hover:border-gold/40 hover:bg-navy/80 transition-all duration-300">
+          <div class="w-12 h-12 flex items-center justify-center rounded-full bg-gold/10 text-gold mb-3 group-hover:bg-gold group-hover:text-navy transition-all duration-300">
+            <i data-lucide="music" class="w-6 h-6"></i>
+          </div>
+          <span class="text-cream font-semibold text-sm">Stage & Sound</span>
+          <span class="text-cream/50 text-[11px] mt-1 leading-snug">Pro lighting & audio</span>
+        </div>
+
+        <!-- Card 6 -->
+        <div class="group flex flex-col items-center text-center p-5 rounded-2xl bg-navy/60 border border-gold/10 hover:border-gold/40 hover:bg-navy/80 transition-all duration-300">
+          <div class="w-12 h-12 flex items-center justify-center rounded-full bg-gold/10 text-gold mb-3 group-hover:bg-gold group-hover:text-navy transition-all duration-300">
+            <i data-lucide="accessibility" class="w-6 h-6"></i>
+          </div>
+          <span class="text-cream font-semibold text-sm">Accessible</span>
+          <span class="text-cream/50 text-[11px] mt-1 leading-snug">Wheelchair friendly</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       SECTION 2: ABOUT US — SPLIT LAYOUT (Venue + Kitchen advantage)
+       ============================================================ -->
+  <section id="about" class="relative bg-cream py-20 md:py-28 overflow-hidden">
+    
+    <!-- Subtle decorative gold blob (top-right) -->
+    <div class="absolute -top-24 -right-24 w-72 h-72 bg-gold/5 rounded-full blur-3xl pointer-events-none"></div>
+
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
+      <div class="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+
+        <!-- LEFT: Image cluster (mobile-first stacked) -->
+        <div class="relative order-1 lg:order-1">
+          
+          <!-- Main large image -->
+          <div class="relative rounded-3xl overflow-hidden shadow-2xl shadow-navy/15">
+            <img src="https://images.unsplash.com/photo-1519671482749-fd09be7ccebf?q=80&w=1887&auto=format&fit=crop" 
+                 alt="Elegant banquet table setup inside WaterFalls Event Center main hall" 
+                 class="w-full h-[320px] sm:h-[420px] lg:h-[520px] object-cover" 
+                 loading="lazy" />
+            <!-- Gold corner accent -->
+            <div class="absolute top-0 left-0 w-16 h-16 border-t-4 border-l-4 border-gold rounded-tl-3xl"></div>
+          </div>
+
+          <!-- Floating small image (kitchen/grill) -->
+          <div class="absolute -bottom-8 -left-4 sm:-bottom-10 sm:-left-8 w-40 sm:w-52 rounded-2xl overflow-hidden border-4 border-cream shadow-xl shadow-navy/25">
+            <img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?q=80&w=800&auto=format&fit=crop" 
+                 alt="On-site kitchen grilling fresh food for event catering" 
+                 class="w-full h-28 sm:h-36 object-cover" 
+                 loading="lazy" />
+          </div>
+
+          <!-- Floating rating badge (top-right of image) -->
+          <div class="absolute -top-4 -right-3 sm:-top-5 sm:-right-5 bg-navy text-cream rounded-2xl px-4 py-3 shadow-xl shadow-navy/30 border border-gold/30">
+            <div class="flex items-center gap-1 text-gold mb-0.5">
+              <i data-lucide="star" class="w-3.5 h-3.5 fill-gold"></i>
+              <i data-lucide="star" class="w-3.5 h-3.5 fill-gold"></i>
+              <i data-lucide="star" class="w-3.5 h-3.5 fill-gold"></i>
+              <i data-lucide="star" class="w-3.5 h-3.5 fill-gold"></i>
+              <i data-lucide="star-half" class="w-3.5 h-3.5 fill-gold"></i>
+            </div>
+            <p class="text-[11px] font-semibold text-cream">4.5 · 188+ Reviews</p>
+          </div>
+        </div>
+
+        <!-- RIGHT: Copy -->
+        <div class="order-2 lg:order-2">
+          
+          <!-- Eyebrow -->
+          <p class="text-gold text-xs sm:text-sm font-semibold uppercase tracking-[0.3em] mb-4">
+            About WaterFalls
+          </p>
+
+          <!-- Heading -->
+          <h2 class="font-serif text-3xl sm:text-4xl md:text-5xl font-bold text-navy leading-tight mb-6">
+            The Ikeja Venue With a <span class="text-gold italic">Kitchen Built In</span>
+          </h2>
+
+          <!-- Body paragraphs -->
+          <div class="space-y-4 text-navy/70 text-base sm:text-lg leading-relaxed font-light">
+            <p>
+              Tucked away at <strong class="text-navy font-medium">33 Billings Way, Oregun, Ikeja</strong>, WaterFalls Event Center & Kitchen is more than a venue — it's a complete celebration destination. 
+              We combine expansive, air-conditioned halls with an <strong class="text-navy font-medium">on-site kitchen and outdoor grills</strong>, so your catering, décor, and event flow are handled under one roof.
+            </p>
+            <p>
+              Whether you're hosting a 1,000-guest conference, a 500-person wedding banquet, or an intimate 8-person executive briefing, our team delivers the same signature polish: 
+              <span class="text-navy font-medium">spotless restrooms, generous secure parking, backup power, and a stage-and-sound setup that's ready when you are.</span>
+            </p>
+          </div>
+
+          <!-- Dual-advantage highlight cards -->
+          <div class="grid sm:grid-cols-2 gap-4 mt-8">
+            
+            <!-- Advantage 1: Venue -->
+            <div class="flex items-start gap-3 p-4 rounded-xl bg-white border border-navy/5 shadow-sm hover:shadow-md hover:border-gold/30 transition-all duration-300">
+              <div class="flex-shrink-0 w-10 h-10 flex items-center justify-center rounded-full bg-navy text-gold">
+                <i data-lucide="building-2" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <p class="font-semibold text-navy text-sm mb-0.5">Venue Spaces</p>
+                <p class="text-navy/60 text-xs leading-snug">Indoor halls, VIP gallery, outdoor garden & boardrooms.</p>
+              </div>
+            </div>
+
+            <!-- Advantage 2: Kitchen -->
+            <div class="flex items-start gap-3 p-4 rounded-xl bg-white border border-navy/5 shadow-sm hover:shadow-md hover:border-gold/30 transition-all duration-300">
+              <div class="flex-shrink-0 w-10 h-10 flex items-center justify-center rounded-full bg-gold text-navy">
+                <i data-lucide="utensils-crossed" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <p class="font-semibold text-navy text-sm mb-0.5">On-Site Kitchen</p>
+                <p class="text-navy/60 text-xs leading-snug">Nigerian & continental menus, fresh grills, full catering.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- CTA row -->
+          <div class="flex flex-col sm:flex-row items-start sm:items-center gap-4 mt-8">
+            <a href="#venues" 
+               class="inline-flex items-center justify-center gap-2 bg-navy text-cream font-semibold text-sm px-7 py-3.5 rounded-full hover:bg-navy/90 transition-all duration-300 shadow-lg shadow-navy/15">
+              <span>View Our Venues</span>
+              <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </a>
+            <a href="#booking" 
+               class="inline-flex items-center gap-2 text-navy font-semibold text-sm border-b-2 border-gold/40 hover:border-gold pb-1 transition-colors duration-300">
+              <span>Plan Your Visit</span>
+              <i data-lucide="calendar" class="w-4 h-4"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       SECTION 3: INTERACTIVE VENUE SPACES & CAPACITY EXPLORER
+       ============================================================ -->
+  <section id="venues" class="relative bg-cream py-20 md:py-28 overflow-hidden">
+    
+    <!-- Decorative gold blob (bottom-left) -->
+    <div class="absolute -bottom-32 -left-32 w-96 h-96 bg-gold/5 rounded-full blur-3xl pointer-events-none"></div>
+
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
+
+      <!-- Section Header -->
+      <div class="text-center max-w-3xl mx-auto mb-12 md:mb-16">
+        <p class="text-gold text-xs sm:text-sm font-semibold uppercase tracking-[0.3em] mb-4">
+          Our Spaces
+        </p>
+        <h2 class="font-serif text-3xl sm:text-4xl md:text-5xl font-bold text-navy leading-tight mb-5">
+          Explore Venues & <span class="text-gold italic">Capacities</span>
+        </h2>
+        <p class="text-navy/60 text-base sm:text-lg font-light leading-relaxed">
+          From grand 1,000-guest conferences to intimate 6-person boardrooms — 
+          every space is fully air-conditioned, beautifully lit, and ready to host.
+        </p>
+      </div>
+
+      <!-- Filter Tabs -->
+      <div class="flex flex-wrap items-center justify-center gap-2 sm:gap-3 mb-10 md:mb-14" role="tablist" aria-label="Filter venues by category">
+        <button data-filter="all" 
+                role="tab" 
+                aria-selected="true"
+                class="venue-filter-btn active px-5 py-2.5 rounded-full text-sm font-semibold border border-navy/10 bg-navy text-cream transition-all duration-300">
+          All Spaces
+        </button>
+        <button data-filter="social" 
+                role="tab" 
+                aria-selected="false"
+                class="venue-filter-btn px-5 py-2.5 rounded-full text-sm font-semibold border border-navy/10 bg-white text-navy hover:border-gold/50 hover:bg-gold/5 transition-all duration-300">
+          Weddings & Parties
+        </button>
+        <button data-filter="corporate" 
+                role="tab" 
+                aria-selected="false"
+                class="venue-filter-btn px-5 py-2.5 rounded-full text-sm font-semibold border border-navy/10 bg-white text-navy hover:border-gold/50 hover:bg-gold/5 transition-all duration-300">
+          Corporate & Conferences
+        </button>
+        <button data-filter="executive" 
+                role="tab" 
+                aria-selected="false"
+                class="venue-filter-btn px-5 py-2.5 rounded-full text-sm font-semibold border border-navy/10 bg-white text-navy hover:border-gold/50 hover:bg-gold/5 transition-all duration-300">
+          Executive Meetings
+        </button>
+      </div>
+
+      <!-- Venue Cards Grid -->
+      <div id="venueGrid" class="grid sm:grid-cols-2 lg:grid-cols-2 gap-6 md:gap-8">
+
+        <!-- CARD 1: Main Hall + VIP Gallery -->
+        <article class="venue-card group bg-white rounded-3xl overflow-hidden border border-navy/5 shadow-sm hover:shadow-2xl hover:border-gold/30 transition-all duration-500"
+                 data-category="social corporate">
+          <div class="relative overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?q=80&w=2070&auto=format&fit=crop" 
+                 alt="Main Hall with VIP Gallery at WaterFalls Event Center — elegant stage and banquet setup" 
+                 class="w-full h-56 sm:h-64 object-cover group-hover:scale-105 transition-transform duration-700"
+                 loading="lazy" />
+            <!-- Capacity Badge -->
+            <div class="absolute top-4 left-4 inline-flex items-center gap-1.5 bg-navy/90 backdrop-blur-sm text-cream text-xs font-semibold px-3 py-1.5 rounded-full border border-gold/30">
+              <i data-lucide="users" class="w-3.5 h-3.5 text-gold"></i>
+              <span>500 Banquet · 1,000 Conference</span>
+            </div>
+            <!-- Category tag -->
+            <div class="absolute top-4 right-4 bg-gold text-navy text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full">
+              Signature
+            </div>
+          </div>
+          
+          <div class="p-6 md:p-8">
+            <div class="flex items-start justify-between gap-3 mb-2">
+              <h3 class="font-serif text-2xl font-bold text-navy leading-tight">Main Hall + VIP Gallery</h3>
+            </div>
+            <p class="text-navy/60 text-sm leading-relaxed mb-5">
+              Our flagship space — expansive banquet floor, elevated VIP gallery, full stage lighting, and premium sound. The crown jewel for weddings, galas, and large conferences.
+            </p>
+            
+            <!-- Amenities list -->
+            <ul class="grid grid-cols-2 gap-2 mb-6 text-xs text-navy/70">
+              <li class="flex items-center gap-1.5"><i data-lucide="snowflake" class="w-3.5 h-3.5 text-gold"></i> Full AC</li>
+              <li class="flex items-center gap-1.5"><i data-lucide="music" class="w-3.5 h-3.5 text-gold"></i> Stage & Sound</li>
+              <li class="flex items-center gap-1.5"><i data-lucide="crown" class="w-3.5 h-3.5 text-gold"></i> VIP Lounge</li>
+              <li class="flex items-center gap-1.5"><i data-lucide="lightbulb" class="w-3.5 h-3.5 text-gold"></i> Stage Lighting</li>
+            </ul>
+
+            <!-- CTA -->
+            <button data-space="Main Hall + VIP Gallery" 
+                    class="inquire-btn w-full inline-flex items-center justify-center gap-2 bg-navy text-cream font-semibold text-sm px-6 py-3.5 rounded-full hover:bg-gold hover:text-navy transition-all duration-300">
+              <span>Inquire About This Space</span>
+              <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </article>
+
+        <!-- CARD 2: Outdoor Space -->
+        <article class="venue-card group bg-white rounded-3xl overflow-hidden border border-navy/5 shadow-sm hover:shadow-2xl hover:border-gold/30 transition-all duration-500"
+                 data-category="social">
+          <div class="relative overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1519741497674-611481863552?q=80&w=2070&auto=format&fit=crop" 
+                 alt="Outdoor garden event space at WaterFalls — evening cocktail reception setup with string lights" 
+                 class="w-full h-56 sm:h-64 object-cover group-hover:scale-105 transition-transform duration-700"
+                 loading="lazy" />
+            <div class="absolute top-4 left-4 inline-flex items-center gap-1.5 bg-navy/90 backdrop-blur-sm text-cream text-xs font-semibold px-3 py-1.5 rounded-full border border-gold/30">
+              <i data-lucide="users" class="w-3.5 h-3.5 text-gold"></i>
+              <span>400–450 Capacity</span>
+            </div>
+            <div class="absolute top-4 right-4 bg-gold text-navy text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full">
+              Outdoor
+            </div>
+          </div>
+          
+          <div class="p-6 md:p-8">
+            <h3 class="font-serif text-2xl font-bold text-navy leading-tight mb-2">Outdoor Space</h3>
+            <p class="text-navy/60 text-sm leading-relaxed mb-5">
+              Open-air elegance under the Lagos sky — perfect for cocktail receptions, evening parties, and garden weddings. Lush surroundings with flexible layout options.
+            </p>
+            
+            <ul class="grid grid-cols-2 gap-2 mb-6 text-xs text-navy/70">
+              <li class="flex items-center gap-1.5"><i data-lucide="sun" class="w-3.5 h-3.5 text-gold"></i> Open-Air</li>
+              <li class="flex items-center gap-1.5"><i data-lucide="wine" class="w-3.5 h-3.5 text-gold"></i> Cocktail Setup</li>
+              <li class="flex items-center gap-1.5"><i data-lucide="sparkles" class="w-3.5 h-3.5 text-gold"></i> Ambient Lighting</li>
+              <li class="flex items-center gap-1.5"><i data-lucide="trees" class="w-3.5 h-3.5 text-gold"></i> Garden Views</li>
+            </ul>
+
+            <button data-space="Outdoor Space" 
+                    class="inquire-btn w-full inline-flex items-center justify-center gap-2 bg-navy text-cream font-semibold text-sm px-6 py-3.5 rounded-full hover:bg-gold hover:text-navy transition-all duration-300">
+              <span>Inquire About This Space</span>
+              <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </article>
+
+        <!-- CARD 3: Conference Room -->
+        <article class="venue-card group bg-white rounded-3xl overflow-hidden border border-navy/5 shadow-sm hover:shadow-2xl hover:border-gold/30 transition-all duration-500"
+                 data-category="corporate">
+          <div class="relative overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1517502884422-41eaead166d4?q=80&w=2070&auto=format&fit=crop" 
+                 alt="Conference room with professional seminar setup at WaterFalls Event Center" 
+                 class="w-full h-56 sm:h-64 object-cover group-hover:scale-105 transition-transform duration-700"
+                 loading="lazy" />
+            <div class="absolute top-4 left-4 inline-flex items-center gap-1.5 bg-navy/90 backdrop-blur-sm text-cream text-xs font-semibold px-3 py-1.5 rounded-full border border-gold/30">
+              <i data-lucide="users" class="w-3.5 h-3.5 text-gold"></i>
+              <span>30–40 Capacity</span>
+            </div>
+            <div class="absolute top-4 right-4 bg-gold text-navy text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full">
+              Corporate
+            </div>
+          </div>
+          
+          <div class="p-6 md:p-8">
+            <h3 class="font-serif text-2xl font-bold text-navy leading-tight mb-2">Conference Room</h3>
+            <p class="text-navy/60 text-sm leading-relaxed mb-5">
+              Purpose-built for corporate trainings, seminars, and workshops. Professional AV, modular seating, and a focused atmosphere that drives productivity.
+            </p>
+            
+            <ul class="grid grid-cols-2 gap-2 mb-6 text-xs text-navy/70">
+              <li class="flex items-center gap-1.5"><i data-lucide="presentation" class="w-3.5 h-3.5 text-gold"></i> Projector Ready</li>
+              <li class="flex items-center gap-1.5"><i data-lucide="snowflake" class="w-3.5 h-3.5 text-gold"></i> Full AC</li>
+              <li class="flex items-center gap-1.5"><i data-lucide="wifi" class="w-3.5 h-3.5 text-gold"></i> Wi-Fi Access</li>
+              <li class="flex items-center gap-1.5"><i data-lucide="layout-grid" class="w-3.5 h-3.5 text-gold"></i> Modular Seating</li>
+            </ul>
+
+            <button data-space="Conference Room" 
+                    class="inquire-btn w-full inline-flex items-center justify-center gap-2 bg-navy text-cream font-semibold text-sm px-6 py-3.5 rounded-full hover:bg-gold hover:text-navy transition-all duration-300">
+              <span>Inquire About This Space</span>
+              <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </article>
+
+        <!-- CARD 4: Executive Meeting Room -->
+        <article class="venue-card group bg-white rounded-3xl overflow-hidden border border-navy/5 shadow-sm hover:shadow-2xl hover:border-gold/30 transition-all duration-500"
+                 data-category="executive corporate">
+          <div class="relative overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?q=80&w=2069&auto=format&fit=crop" 
+                 alt="Executive boardroom with premium finishes at WaterFalls Event Center" 
+                 class="w-full h-56 sm:h-64 object-cover group-hover:scale-105 transition-transform duration-700"
+                 loading="lazy" />
+            <div class="absolute top-4 left-4 inline-flex items-center gap-1.5 bg-navy/90 backdrop-blur-sm text-cream text-xs font-semibold px-3 py-1.5 rounded-full border border-gold/30">
+              <i data-lucide="users" class="w-3.5 h-3.5 text-gold"></i>
+              <span>6–8 Capacity</span>
+            </div>
+            <div class="absolute top-4 right-4 bg-gold text-navy text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full">
+              Private
+            </div>
+          </div>
+          
+          <div class="p-6 md:p-8">
+            <h3 class="font-serif text-2xl font-bold text-navy leading-tight mb-2">Executive Meeting Room</h3>
+            <p class="text-navy/60 text-sm leading-relaxed mb-5">
+              Discreet, boardroom-style privacy for high-stakes discussions. Ideal for private board meetings, VIP briefings, and executive strategy sessions.
+            </p>
+            
+            <ul class="grid grid-cols-2 gap-2 mb-6 text-xs text-navy/70">
+              <li class="flex items-center gap-1.5"><i data-lucide="lock" class="w-3.5 h-3.5 text-gold"></i> Private Entrance</li>
+              <li class="flex items-center gap-1.5"><i data-lucide="monitor" class="w-3.5 h-3.5 text-gold"></i> Display Screen</li>
+              <li class="flex items-center gap-1.5"><i data-lucide="coffee" class="w-3.5 h-3.5 text-gold"></i> Refreshments</li>
+              <li class="flex items-center gap-1.5"><i data-lucide="snowflake" class="w-3.5 h-3.5 text-gold"></i> Full AC</li>
+            </ul>
+
+            <button data-space="Executive Meeting Room" 
+                    class="inquire-btn w-full inline-flex items-center justify-center gap-2 bg-navy text-cream font-semibold text-sm px-6 py-3.5 rounded-full hover:bg-gold hover:text-navy transition-all duration-300">
+              <span>Inquire About This Space</span>
+              <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </article>
+      </div>
+
+      <!-- Empty state (hidden by default) -->
+      <div id="venueEmptyState" class="hidden text-center py-16">
+        <i data-lucide="search-x" class="w-12 h-12 text-navy/30 mx-auto mb-4"></i>
+        <p class="text-navy/60 font-medium">No spaces match this filter.</p>
+      </div>
+
+      <!-- Bottom note -->
+      <p class="text-center text-navy/50 text-sm mt-10 max-w-xl mx-auto">
+        Need a custom layout or combined space? <a href="#booking" class="text-gold font-semibold hover:underline">Talk to our team</a> — we'll tailor any venue to your vision.
+      </p>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       SECTION 4: ON-SITE KITCHEN & CATERING SHOWCASE
+       ============================================================ -->
+  <section id="catering" class="relative bg-navy py-20 md:py-28 overflow-hidden">
+    
+    <!-- Decorative gold glow (top-right) -->
+    <div class="absolute -top-40 -right-40 w-[500px] h-[500px] bg-gold/8 rounded-full blur-3xl pointer-events-none"></div>
+    <!-- Decorative gold glow (bottom-left) -->
+    <div class="absolute -bottom-40 -left-40 w-[400px] h-[400px] bg-gold/5 rounded-full blur-3xl pointer-events-none"></div>
+
+    <div class="relative max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
+
+      <!-- Section Header -->
+      <div class="text-center max-w-3xl mx-auto mb-14 md:mb-20">
+        <p class="text-gold text-xs sm:text-sm font-semibold uppercase tracking-[0.3em] mb-4">
+          From Our Kitchen
+        </p>
+        <h2 class="font-serif text-3xl sm:text-4xl md:text-5xl font-bold text-cream leading-tight mb-5">
+          Flavour, <span class="text-gold italic">Fire & Finesse</span>
+        </h2>
+        <p class="text-cream/60 text-base sm:text-lg font-light leading-relaxed">
+          Our on-site kitchen and outdoor grills mean your guests eat fresh — not reheated. 
+          Nigerian classics, continental favourites, and live-grill stations, plated with the 
+          same elegance we bring to the room.
+        </p>
+      </div>
+
+      <!-- TOP: Feature Row (Kitchen + Grills) -->
+      <div class="grid md:grid-cols-2 gap-6 md:gap-8 mb-12 md:mb-16">
+
+        <!-- Feature 1: Indoor Kitchen -->
+        <div class="group relative rounded-3xl overflow-hidden border border-gold/20 hover:border-gold/50 transition-all duration-500">
+          <img src="https://images.unsplash.com/photo-1556910103-1c02745aae4d?q=80&w=2070&auto=format&fit=crop" 
+               alt="Professional on-site kitchen at WaterFalls Event Center with stainless steel prep areas" 
+               class="w-full h-72 sm:h-80 object-cover group-hover:scale-105 transition-transform duration-700"
+               loading="lazy" />
+          <div class="absolute inset-0 bg-gradient-to-t from-navy via-navy/40 to-transparent"></div>
+          <div class="absolute bottom-0 left-0 right-0 p-6 md:p-8">
+            <div class="flex items-center gap-2 mb-2">
+              <div class="w-9 h-9 flex items-center justify-center rounded-full bg-gold text-navy">
+                <i data-lucide="chef-hat" class="w-5 h-5"></i>
+              </div>
+              <span class="text-gold text-xs font-bold uppercase tracking-[0.2em]">Indoor Kitchen</span>
+            </div>
+            <h3 class="font-serif text-2xl font-bold text-cream mb-1.5">Professional Culinary Suite</h3>
+            <p class="text-cream/70 text-sm leading-relaxed">
+              Full commercial kitchen on premises — fresh prep, hot plating, and timed service 
+              synced to your event programme.
+            </p>
+          </div>
+        </div>
+
+        <!-- Feature 2: Outdoor Grills -->
+        <div class="group relative rounded-3xl overflow-hidden border border-gold/20 hover:border-gold/50 transition-all duration-500">
+          <img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?q=80&w=2070&auto=format&fit=crop" 
+               alt="Live outdoor grill station at WaterFalls serving suya and grilled specialties" 
+               class="w-full h-72 sm:h-80 object-cover group-hover:scale-105 transition-transform duration-700"
+               loading="lazy" />
+          <div class="absolute inset-0 bg-gradient-to-t from-navy via-navy/40 to-transparent"></div>
+          <div class="absolute bottom-0 left-0 right-0 p-6 md:p-8">
+            <div class="flex items-center gap-2 mb-2">
+              <div class="w-9 h-9 flex items-center justify-center rounded-full bg-gold text-navy">
+                <i data-lucide="flame" class="w-5 h-5"></i>
+              </div>
+              <span class="text-gold text-xs font-bold uppercase tracking-[0.2em]">Outdoor Grills</span>
+            </div>
+            <h3 class="font-serif text-2xl font-bold text-cream mb-1.5">Live Grill Stations</h3>
+            <p class="text-cream/70 text-sm leading-relaxed">
+              Suya, asun, grilled fish, and smoky barbecue fired on-site — an interactive 
+              centrepiece your guests will talk about long after.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- MIDDLE: Menu Highlights (3 columns) -->
+      <div class="grid sm:grid-cols-3 gap-5 md:gap-6 mb-14 md:mb-20">
+
+        <!-- Nigerian Classics -->
+        <div class="p-6 rounded-2xl bg-navy/60 border border-gold/10 hover:border-gold/40 transition-all duration-300">
+          <div class="w-11 h-11 flex items-center justify-center rounded-full bg-gold/10 text-gold mb-4">
+            <i data-lucide="soup" class="w-5 h-5"></i>
+          </div>
+          <h4 class="font-serif text-lg font-bold text-cream mb-2">Nigerian Classics</h4>
+          <ul class="space-y-1.5 text-cream/60 text-sm">
+            <li>Jollof & fried rice platters</li>
+            <li>Egusi, efo riro, ogbono</li>
+            <li>Pounded yam, amala, semo</li>
+            <li>Peppered goat, chicken, fish</li>
+            <li>Small chops & puff-puff</li>
+          </ul>
+        </div>
+
+        <!-- Continental Favourites -->
+        <div class="p-6 rounded-2xl bg-navy/60 border border-gold/10 hover:border-gold/40 transition-all duration-300">
+          <div class="w-11 h-11 flex items-center justify-center rounded-full bg-gold/10 text-gold mb-4">
+            <i data-lucide="utensils-crossed" class="w-5 h-5"></i>
+          </div>
+          <h4 class="font-serif text-lg font-bold text-cream mb-2">Continental Favourites</h4>
+          <ul class="space-y-1.5 text-cream/60 text-sm">
+            <li>Grilled chicken & steak</li>
+            <li>Seafood pasta & risotto</li>
+            <li>Caesar & garden salads</li>
+            <li>Canapés & finger foods</li>
+            <li>Dessert tables & pastries</li>
+          </ul>
+        </div>
+
+        <!-- Live Stations -->
+        <div class="p-6 rounded-2xl bg-navy/60 border border-gold/10 hover:border-gold/40 transition-all duration-300">
+          <div class="w-11 h-11 flex items-center justify-center rounded-full bg-gold/10 text-gold mb-4">
+            <i data-lucide="flame" class="w-5 h-5"></i>
+          </div>
+          <h4 class="font-serif text-lg font-bold text-cream mb-2">Live Stations</h4>
+          <ul class="space-y-1.5 text-cream/60 text-sm">
+            <li>Suya & asun grill</li>
+            <li>Pasta & stir-fry bar</li>
+            <li>Carving station</li>
+            <li>Cocktail & mocktail bar</li>
+            <li>Chin-chin & dessert bar</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- BOTTOM: Sample Catering Packages -->
+      <div class="mb-4">
+        <div class="text-center mb-8 md:mb-10">
+          <p class="text-gold text-xs font-semibold uppercase tracking-[0.3em] mb-3">Sample Packages</p>
+          <h3 class="font-serif text-2xl sm:text-3xl md:text-4xl font-bold text-cream">
+            Curated Menus for <span class="text-gold italic">Every Occasion</span>
+          </h3>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-6">
+
+          <!-- Package 1: Classic -->
+          <div class="relative flex flex-col p-6 md:p-8 rounded-3xl bg-navy/50 border border-gold/15 hover:border-gold/40 hover:bg-navy/70 transition-all duration-300">
+            <p class="text-gold text-xs font-bold uppercase tracking-[0.2em] mb-2">Package 01</p>
+            <h4 class="font-serif text-xl font-bold text-cream mb-1">Classic Celebration</h4>
+            <p class="text-cream/50 text-xs mb-5">Best for 100–250 guests</p>
+
+            <ul class="space-y-2.5 text-cream/70 text-sm mb-7 flex-1">
+              <li class="flex items-start gap-2">
+                <i data-lucide="check" class="w-4 h-4 text-gold flex-shrink-0 mt-0.5"></i>
+                <span>2 Nigerian mains + 1 rice dish</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <i data-lucide="check" class="w-4 h-4 text-gold flex-shrink-0 mt-0.5"></i>
+                <span>2 proteins (chicken + fish)</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <i data-lucide="check" class="w-4 h-4 text-gold flex-shrink-0 mt-0.5"></i>
+                <span>Small chops & soft drinks</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <i data-lucide="check" class="w-4 h-4 text-gold flex-shrink-0 mt-0.5"></i>
+                <span>Chilled water & juice</span>
+              </li>
+            </ul>
+
+            <a href="#booking" 
+               class="inline-flex items-center justify-center gap-2 text-gold text-sm font-semibold border border-gold/40 hover:bg-gold hover:text-navy px-5 py-3 rounded-full transition-all duration-300">
+              Request Quote
+              <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </a>
+          </div>
+
+          <!-- Package 2: Signature (featured) -->
+          <div class="relative flex flex-col p-6 md:p-8 rounded-3xl bg-gradient-to-b from-gold/15 to-navy/60 border-2 border-gold/50 hover:border-gold transition-all duration-300 shadow-2xl shadow-gold/10">
+            <!-- "Most Popular" ribbon -->
+            <span class="absolute -top-3 left-1/2 -translate-x-1/2 bg-gold text-navy text-[10px] font-bold uppercase tracking-wider px-3 py-1 rounded-full">
+              Most Popular
+            </span>
+
+            <p class="text-gold text-xs font-bold uppercase tracking-[0.2em] mb-2 mt-2">Package 02</p>
+            <h4 class="font-serif text-xl font-bold text-cream mb-1">Signature Affair</h4>
+            <p class="text-cream/60 text-xs mb-5">Best for 250–500 guests</p>
+
+            <ul class="space-y-2.5 text-cream/80 text-sm mb-7 flex-1">
+              <li class="flex items-start gap-2">
+                <i data-lucide="check" class="w-4 h-4 text-gold flex-shrink-0 mt-0.5"></i>
+                <span>3 Nigerian mains + 2 continental</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <i data-lucide="check" class="w-4 h-4 text-gold flex-shrink-0 mt-0.5"></i>
+                <span>Live grill station (suya + asun)</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <i data-lucide="check" class="w-4 h-4 text-gold flex-shrink-0 mt-0.5"></i>
+                <span>3 proteins + carving station</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <i data-lucide="check" class="w-4 h-4 text-gold flex-shrink-0 mt-0.5"></i>
+                <span>Cocktail & mocktail bar</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <i data-lucide="check" class="w-4 h-4 text-gold flex-shrink-0 mt-0.5"></i>
+                <span>Dessert table & service staff</span>
+              </li>
+            </ul>
+
+            <a href="#booking" 
+               class="inline-flex items-center justify-center gap-2 bg-gold text-navy text-sm font-bold px-5 py-3 rounded-full hover:bg-[#c5a22e] transition-all duration-300 shadow-lg shadow-gold/25">
+              Request Quote
+              <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </a>
+          </div>
+
+          <!-- Package 3: Grand -->
+          <div class="relative flex flex-col p-6 md:p-8 rounded-3xl bg-navy/50 border border-gold/15 hover:border-gold/40 hover:bg-navy/70 transition-all duration-300">
+            <p class="text-gold text-xs font-bold uppercase tracking-[0.2em] mb-2">Package 03</p>
+            <h4 class="font-serif text-xl font-bold text-cream mb-1">Grand Gala</h4>
+            <p class="text-cream/50 text-xs mb-5">Best for 500+ guests</p>
+
+            <ul class="space-y-2.5 text-cream/70 text-sm mb-7 flex-1">
+              <li class="flex items-start gap-2">
+                <i data-lucide="check" class="w-4 h-4 text-gold flex-shrink-0 mt-0.5"></i>
+                <span>Full multi-course buffet</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <i data-lucide="check" class="w-4 h-4 text-gold flex-shrink-0 mt-0.5"></i>
+                <span>Multiple live stations</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <i data-lucide="check" class="w-4 h-4 text-gold flex-shrink-0 mt-0.5"></i>
+                <span>Premium proteins & seafood</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <i data-lucide="check" class="w-4 h-4 text-gold flex-shrink-0 mt-0.5"></i>
+                <span>Full bar & cocktail service</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <i data-lucide="check" class="w-4 h-4 text-gold flex-shrink-0 mt-0.5"></i>
+                <span>Dedicated event chef & team</span>
+              </li>
+            </ul>
+
+            <a href="#booking" 
+               class="inline-flex items-center justify-center gap-2 text-gold text-sm font-semibold border border-gold/40 hover:bg-gold hover:text-navy px-5 py-3 rounded-full transition-all duration-300">
+              Request Quote
+              <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom CTA strip -->
+      <div class="mt-14 text-center">
+        <p class="text-cream/50 text-sm mb-4">Want a fully custom menu? We'll design it with you.</p>
+        <a href="#booking" 
+           class="inline-flex items-center gap-2 bg-gold text-navy font-semibold text-sm px-7 py-3.5 rounded-full hover:bg-[#c5a22e] transition-all duration-300 shadow-lg shadow-gold/20">
+          <i data-lucide="chef-hat" class="w-4 h-4"></i>
+          <span>Plan Your Menu</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       SECTION 5: VISUAL GALLERY & CLIENT TESTIMONIALS
+       ============================================================ -->
+  <section id="gallery" class="relative bg-cream py-20 md:py-28 overflow-hidden">
+
+    <!-- Decorative gold blob (top-left) -->
+    <div class="absolute -top-32 -left-32 w-80 h-80 bg-gold/5 rounded-full blur-3xl pointer-events-none"></div>
+
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
+
+      <!-- ================= GALLERY HEADER ================= -->
+      <div class="text-center max-w-3xl mx-auto mb-12 md:mb-16">
+        <p class="text-gold text-xs sm:text-sm font-semibold uppercase tracking-[0.3em] mb-4">
+          Moments at WaterFalls
+        </p>
+        <h2 class="font-serif text-3xl sm:text-4xl md:text-5xl font-bold text-navy leading-tight mb-5">
+          A Glimpse Into <span class="text-gold italic">Your Day</span>
+        </h2>
+        <p class="text-navy/60 text-base sm:text-lg font-light leading-relaxed">
+          Real celebrations, real setups, real moments — from intimate briefings to grand galas.
+        </p>
+      </div>
+
+      <!-- ================= MASONRY-STYLE GALLERY GRID ================= -->
+      <!-- Uses CSS columns for true masonry feel, with responsive column counts -->
+      <div class="gallery-grid columns-1 sm:columns-2 lg:columns-3 gap-4 sm:gap-5 [column-fill:_balance] mb-16 md:mb-24">
+
+        <!-- Item 1 — tall -->
+        <figure class="gallery-item group relative mb-4 sm:mb-5 rounded-2xl overflow-hidden break-inside-avoid cursor-zoom-in">
+          <img src="https://images.unsplash.com/photo-1519671482749-fd09be7ccebf?q=80&w=1200&auto=format&fit=crop" 
+               alt="Elegant banquet table setup at WaterFalls wedding reception" 
+               class="w-full h-auto object-cover group-hover:scale-105 transition-transform duration-700"
+               loading="lazy" />
+          <figcaption class="absolute inset-0 bg-gradient-to-t from-navy/85 via-navy/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-end p-4">
+            <span class="text-cream text-sm font-medium">Wedding Banquet · Main Hall</span>
+          </figcaption>
+        </figure>
+
+        <!-- Item 2 — landscape -->
+        <figure class="gallery-item group relative mb-4 sm:mb-5 rounded-2xl overflow-hidden break-inside-avoid cursor-zoom-in">
+          <img src="https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?q=80&w=1200&auto=format&fit=crop" 
+               alt="Main Hall stage and lighting at a conference" 
+               class="w-full h-auto object-cover group-hover:scale-105 transition-transform duration-700"
+               loading="lazy" />
+          <figcaption class="absolute inset-0 bg-gradient-to-t from-navy/85 via-navy/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-end p-4">
+            <span class="text-cream text-sm font-medium">Conference Setup · Main Hall</span>
+          </figcaption>
+        </figure>
+
+        <!-- Item 3 — portrait -->
+        <figure class="gallery-item group relative mb-4 sm:mb-5 rounded-2xl overflow-hidden break-inside-avoid cursor-zoom-in">
+          <img src="https://images.unsplash.com/photo-1519741497674-611481863552?q=80&w=1200&auto=format&fit=crop" 
+               alt="Outdoor garden event with string lights at evening reception" 
+               class="w-full h-auto object-cover group-hover:scale-105 transition-transform duration-700"
+               loading="lazy" />
+          <figcaption class="absolute inset-0 bg-gradient-to-t from-navy/85 via-navy/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-end p-4">
+            <span class="text-cream text-sm font-medium">Evening Reception · Outdoor Space</span>
+          </figcaption>
+        </figure>
+
+        <!-- Item 4 — landscape -->
+        <figure class="gallery-item group relative mb-4 sm:mb-5 rounded-2xl overflow-hidden break-inside-avoid cursor-zoom-in">
+          <img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?q=80&w=1200&auto=format&fit=crop" 
+               alt="Live grill station serving suya at WaterFalls catering" 
+               class="w-full h-auto object-cover group-hover:scale-105 transition-transform duration-700"
+               loading="lazy" />
+          <figcaption class="absolute inset-0 bg-gradient-to-t from-navy/85 via-navy/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-end p-4">
+            <span class="text-cream text-sm font-medium">Live Grill · Catering</span>
+          </figcaption>
+        </figure>
+
+        <!-- Item 5 — tall -->
+        <figure class="gallery-item group relative mb-4 sm:mb-5 rounded-2xl overflow-hidden break-inside-avoid cursor-zoom-in">
+          <img src="https://images.unsplash.com/photo-1517502884422-41eaead166d4?q=80&w=1200&auto=format&fit=crop" 
+               alt="Conference room set up for corporate seminar" 
+               class="w-full h-auto object-cover group-hover:scale-105 transition-transform duration-700"
+               loading="lazy" />
+          <figcaption class="absolute inset-0 bg-gradient-to-t from-navy/85 via-navy/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-end p-4">
+            <span class="text-cream text-sm font-medium">Seminar Setup · Conference Room</span>
+          </figcaption>
+        </figure>
+
+        <!-- Item 6 — landscape -->
+        <figure class="gallery-item group relative mb-4 sm:mb-5 rounded-2xl overflow-hidden break-inside-avoid cursor-zoom-in">
+          <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?q=80&w=1200&auto=format&fit=crop" 
+               alt="Executive boardroom with premium finishes at WaterFalls" 
+               class="w-full h-auto object-cover group-hover:scale-105 transition-transform duration-700"
+               loading="lazy" />
+          <figcaption class="absolute inset-0 bg-gradient-to-t from-navy/85 via-navy/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-end p-4">
+            <span class="text-cream text-sm font-medium">Board Meeting · Executive Room</span>
+          </figcaption>
+        </figure>
+
+        <!-- Item 7 — landscape -->
+        <figure class="gallery-item group relative mb-4 sm:mb-5 rounded-2xl overflow-hidden break-inside-avoid cursor-zoom-in">
+          <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?q=80&w=1200&auto=format&fit=crop" 
+               alt="Elegantly plated Nigerian and continental dishes from WaterFalls kitchen" 
+               class="w-full h-auto object-cover group-hover:scale-105 transition-transform duration-700"
+               loading="lazy" />
+          <figcaption class="absolute inset-0 bg-gradient-to-t from-navy/85 via-navy/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-end p-4">
+            <span class="text-cream text-sm font-medium">Plated Dishes · On-Site Kitchen</span>
+          </figcaption>
+        </figure>
+
+        <!-- Item 8 — portrait -->
+        <figure class="gallery-item group relative mb-4 sm:mb-5 rounded-2xl overflow-hidden break-inside-avoid cursor-zoom-in">
+          <img src="https://images.unsplash.com/photo-1505373877841-8d25f7d46678?q=80&w=1200&auto=format&fit=crop" 
+               alt="Guests celebrating at a reception with stage lighting" 
+               class="w-full h-auto object-cover group-hover:scale-105 transition-transform duration-700"
+               loading="lazy" />
+          <figcaption class="absolute inset-0 bg-gradient-to-t from-navy/85 via-navy/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-end p-4">
+            <span class="text-cream text-sm font-medium">Reception · Main Hall</span>
+          </figcaption>
+        </figure>
+
+        <!-- Item 9 — landscape -->
+        <figure class="gallery-item group relative mb-4 sm:mb-5 rounded-2xl overflow-hidden break-inside-avoid cursor-zoom-in">
+          <img src="https://images.unsplash.com/photo-1556910103-1c02745aae4d?q=80&w=1200&auto=format&fit=crop" 
+               alt="Professional kitchen team preparing food at WaterFalls" 
+               class="w-full h-auto object-cover group-hover:scale-105 transition-transform duration-700"
+               loading="lazy" />
+          <figcaption class="absolute inset-0 bg-gradient-to-t from-navy/85 via-navy/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-end p-4">
+            <span class="text-cream text-sm font-medium">Kitchen in Motion · On-Site</span>
+          </figcaption>
+        </figure>
+      </div>
+
+      <!-- ================= TESTIMONIALS ================= -->
+      <div class="relative">
+
+        <!-- Testimonial Header -->
+        <div class="text-center max-w-3xl mx-auto mb-12">
+          <p class="text-gold text-xs sm:text-sm font-semibold uppercase tracking-[0.3em] mb-4">
+            Guest Reviews
+          </p>
+          <h2 class="font-serif text-3xl sm:text-4xl md:text-5xl font-bold text-navy leading-tight mb-5">
+            Trusted by <span class="text-gold italic">Hundreds</span>
+          </h2>
+          <!-- Google rating summary -->
+          <div class="inline-flex items-center gap-3 bg-white border border-navy/5 shadow-sm rounded-full px-5 py-2.5">
+            <div class="flex text-gold">
+              <i data-lucide="star" class="w-4 h-4 fill-gold"></i>
+              <i data-lucide="star" class="w-4 h-4 fill-gold"></i>
+              <i data-lucide="star" class="w-4 h-4 fill-gold"></i>
+              <i data-lucide="star" class="w-4 h-4 fill-gold"></i>
+              <i data-lucide="star-half" class="w-4 h-4 fill-gold"></i>
+            </div>
+            <span class="text-navy font-semibold text-sm">4.5 / 5</span>
+            <span class="text-navy/50 text-xs">· 188+ verified Google reviews</span>
+          </div>
+        </div>
+
+        <!-- Review Cards Grid -->
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-6">
+
+          <!-- Review 1 -->
+          <article class="flex flex-col p-6 md:p-7 rounded-2xl bg-white border border-navy/5 shadow-sm hover:shadow-lg hover:border-gold/30 transition-all duration-300">
+            <div class="flex text-gold mb-3">
+              <i data-lucide="star" class="w-4 h-4 fill-gold"></i>
+              <i data-lucide="star" class="w-4 h-4 fill-gold"></i>
+              <i data-lucide="star" class="w-4 h-4 fill-gold"></i>
+              <i data-lucide="star" class="w-4 h-4 fill-gold"></i>
+              <i data-lucide="star" class="w-4 h-4 fill-gold"></i>
+            </div>
+            <p class="text-navy/70 text-sm leading-relaxed flex-1 mb-5">
+              "The AC was freezing cold all through our 6-hour wedding — guests kept thanking us. 
+              Parking was a breeze with over 100 cars, and the hall was spotless. WaterFalls made 
+              our day stress-free."
+            </p>
+            <div class="flex items-center gap-3 pt-4 border-t border-navy/5">
+              <div class="w-10 h-10 flex items-center justify-center rounded-full bg-navy text-gold font-serif font-bold">
+                A
+              </div>
+              <div>
+                <p class="text-navy font-semibold text-sm">Adaeze O.</p>
+                <p class="text-navy/50 text-xs">Wedding Reception · Main Hall</p>
+              </div>
+            </div>
+          </article>
+
+          <!-- Review 2 -->
+          <article class="flex flex-col p-6 md:p-7 rounded-2xl bg-white border border-navy/5 shadow-sm hover:shadow-lg hover:border-gold/30 transition-all duration-300">
+            <div class="flex text-gold mb-3">
+              <i data-lucide="star" class="w-4 h-4 fill-gold"></i>
+              <i data-lucide="star" class="w-4 h-4 fill-gold"></i>
+              <i data-lucide="star" class="w-4 h-4 fill-gold"></i>
+              <i data-lucide="star" class="w-4 h-4 fill-gold"></i>
+              <i data-lucide="star" class="w-4 h-4 fill-gold"></i>
+            </div>
+            <p class="text-navy/70 text-sm leading-relaxed flex-1 mb-5">
+              "We hosted a 2-day conference for 700+ attendees. Stage lighting, sound system, and 
+              backup power worked flawlessly. The on-site kitchen kept our delegates fed fresh — 
+              no external caterer needed."
+            </p>
+            <div class="flex items-center gap-3 pt-4 border-t border-navy/5">
+              <div class="w-10 h-10 flex items-center justify-center rounded-full bg-gold text-navy font-serif font-bold">
+                T
+              </div>
+              <div>
+                <p class="text-navy font-semibold text-sm">Tunde A.</p>
+                <p class="text-navy/50 text-xs">Corporate Conference · Main Hall</p>
+              </div>
+            </div>
+          </article>
+
+          <!-- Review 3 -->
+          <article class="flex flex-col p-6 md:p-7 rounded-2xl bg-white border border-navy/5 shadow-sm hover:shadow-lg hover:border-gold/30 transition-all duration-300">
+            <div class="flex text-gold mb-3">
+              <i data-lucide="star" class="w-4 h-4 fill-gold"></i>
+              <i data-lucide="star" class="w-4 h-4 fill-gold"></i>
+              <i data-lucide="star" class="w-4 h-4 fill-gold"></i>
+              <i data-lucide="star" class="w-4 h-4 fill-gold"></i>
+              <i data-lucide="star-half" class="w-4 h-4 fill-gold"></i>
+            </div>
+            <p class="text-navy/70 text-sm leading-relaxed flex-1 mb-5">
+              "The outdoor space was perfect for our evening cocktail party. String lights, live suya 
+              grill, and a cool breeze — our guests are still talking about it. Clean restrooms too, 
+              which is rare in Lagos venues!"
+            </p>
+            <div class="flex items-center gap-3 pt-4 border-t border-navy/5">
+              <div class="w-10 h-10 flex items-center justify-center rounded-full bg-navy text-gold font-serif font-bold">
+                C
+              </div>
+              <div>
+                <p class="text-navy font-semibold text-sm">Chiamaka N.</p>
+                <p class="text-navy/50 text-xs">Cocktail Party · Outdoor Space</p>
+              </div>
+            </div>
+          </article>
+
+          <!-- Review 4 -->
+          <article class="flex flex-col p-6 md:p-7 rounded-2xl bg-white border border-navy/5 shadow-sm hover:shadow-lg hover:border-gold/30 transition-all duration-300">
+            <div class="flex text-gold mb-3">
+              <i data-lucide="star" class="w-4 h-4 fill-gold"></i>
+              <i data-lucide="star" class="w-4 h-4 fill-gold"></i>
+              <i data-lucide="star" class="w-4 h-4 fill-gold"></i>
+              <i data-lucide="star" class="w-4 h-4 fill-gold"></i>
+              <i data-lucide="star" class="w-4 h-4 fill-gold"></i>
+            </div>
+            <p class="text-navy/70 text-sm leading-relaxed flex-1 mb-5">
+              "Booked the executive meeting room for a board retreat. Private, quiet, and the 
+              refreshments were top-notch. The team was professional and the space felt premium — 
+              exactly what we needed."
+            </p>
+            <div class="flex items-center gap-3 pt-4 border-t border-navy/5">
+              <div class="w-10 h-10 flex items-center justify-center rounded-full bg-gold text-navy font-serif font-bold">
+                I
+              </div>
+              <div>
+                <p class="text-navy font-semibold text-sm">Ifeoma E.</p>
+                <p class="text-navy/50 text-xs">Board Retreat · Executive Room</p>
+              </div>
+            </div>
+          </article>
+
+          <!-- Review 5 -->
+          <article class="flex flex-col p-6 md:p-7 rounded-2xl bg-white border border-navy/5 shadow-sm hover:shadow-lg hover:border-gold/30 transition-all duration-300">
+            <div class="flex text-gold mb-3">
+              <i data-lucide="star" class="w-4 h-4 fill-gold"></i>
+              <i data-lucide="star" class="w-4 h-4 fill-gold"></i>
+              <i data-lucide="star" class="w-4 h-4 fill-gold"></i>
+              <i data-lucide="star" class="w-4 h-4 fill-gold"></i>
+              <i data-lucide="star" class="w-4 h-4 fill-gold"></i>
+            </div>
+            <p class="text-navy/70 text-sm leading-relaxed flex-1 mb-5">
+              "The spaciousness is unreal. We had 500 guests and never felt cramped. VIP gallery was 
+              a smart touch — elders had their own elevated view of the stage. Will definitely 
+              recommend to family and friends."
+            </p>
+            <div class="flex items-center gap-3 pt-4 border-t border-navy/5">
+              <div class="w-10 h-10 flex items-center justify-center rounded-full bg-navy text-gold font-serif font-bold">
+                B
+              </div>
+              <div>
+                <p class="text-navy font-semibold text-sm">Bola K.</p>
+                <p class="text-navy/50 text-xs">50th Birthday · Main Hall + VIP</p>
+              </div>
+            </div>
+          </article>
+
+          <!-- Review 6 -->
+          <article class="flex flex-col p-6 md:p-7 rounded-2xl bg-white border border-navy/5 shadow-sm hover:shadow-lg hover:border-gold/30 transition-all duration-300">
+            <div class="flex text-gold mb-3">
+              <i data-lucide="star" class="w-4 h-4 fill-gold"></i>
+              <i data-lucide="star" class="w-4 h-4 fill-gold"></i>
+              <i data-lucide="star" class="w-4 h-4 fill-gold"></i>
+              <i data-lucide="star" class="w-4 h-4 fill-gold"></i>
+              <i data-lucide="star-half" class="w-4 h-4 fill-gold"></i>
+            </div>
+            <p class="text-navy/70 text-sm leading-relaxed flex-1 mb-5">
+              "Hosted a training workshop for 35 people. The conference room was well-equipped, AC 
+              was strong, and the catering (jollof + grilled chicken) was fresh and delicious. 
+              Great value for the price."
+            </p>
+            <div class="flex items-center gap-3 pt-4 border-t border-navy/5">
+              <div class="w-10 h-10 flex items-center justify-center rounded-full bg-gold text-navy font-serif font-bold">
+                F
+              </div>
+              <div>
+                <p class="text-navy font-semibold text-sm">Funmi D.</p>
+                <p class="text-navy/50 text-xs">Workshop · Conference Room</p>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- Bottom CTA -->
+        <div class="text-center mt-12">
+          <a href="#booking" 
+             class="inline-flex items-center gap-2 bg-navy text-cream font-semibold text-sm px-7 py-3.5 rounded-full hover:bg-gold hover:text-navy transition-all duration-300 shadow-lg shadow-navy/15">
+            <i data-lucide="calendar-check" class="w-4 h-4"></i>
+            <span>Book Your Own Story</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       LIGHTBOX MODAL (for gallery image zoom)
+       ============================================================ -->
+  <div id="lightbox" class="fixed inset-0 z-[100] bg-navy/95 backdrop-blur-md hidden items-center justify-center p-4 cursor-zoom-out">
+    <button id="lightboxClose" 
+            aria-label="Close image" 
+            class="absolute top-5 right-5 p-2 text-cream hover:text-gold transition-colors">
+      <i data-lucide="x" class="w-8 h-8"></i>
+    </button>
+    <img id="lightboxImage" src="" alt="Expanded gallery image" class="max-w-full max-h-[85vh] object-contain rounded-lg shadow-2xl" />
+    <p id="lightboxCaption" class="absolute bottom-6 left-1/2 -translate-x-1/2 text-cream/80 text-sm text-center px-4"></p>
+  </div>
+
+  <!-- ============================================================
+       SECTION 6: SMART AVAILABILITY & QUOTE REQUEST FORM + MAP
+       ============================================================ -->
+  <section id="booking" class="relative bg-navy py-20 md:py-28 overflow-hidden">
+
+    <!-- Decorative gold glows -->
+    <div class="absolute -top-32 -right-32 w-96 h-96 bg-gold/8 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="absolute -bottom-32 -left-32 w-80 h-80 bg-gold/5 rounded-full blur-3xl pointer-events-none"></div>
+
+    <div class="relative max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
+
+      <!-- Section Header -->
+      <div class="text-center max-w-3xl mx-auto mb-12 md:mb-16">
+        <p class="text-gold text-xs sm:text-sm font-semibold uppercase tracking-[0.3em] mb-4">
+          Check Availability
+        </p>
+        <h2 class="font-serif text-3xl sm:text-4xl md:text-5xl font-bold text-cream leading-tight mb-5">
+          Let's Plan Your <span class="text-gold italic">Unforgettable Event</span>
+        </h2>
+        <p class="text-cream/60 text-base sm:text-lg font-light leading-relaxed">
+          Fill in the details below and we'll send a tailored quote within 24 hours — 
+          straight to your WhatsApp, no waiting, no forms lost in an inbox.
+        </p>
+      </div>
+
+      <div class="grid lg:grid-cols-5 gap-6 lg:gap-8 items-start">
+
+        <!-- ============ LEFT: FORM (3/5 columns) ============ -->
+        <div class="lg:col-span-3 bg-navy/60 border border-gold/15 rounded-3xl p-6 sm:p-8 md:p-10 backdrop-blur-sm">
+
+          <form id="quoteForm" novalidate class="space-y-5">
+
+            <!-- Row 1: Name + Phone -->
+            <div class="grid sm:grid-cols-2 gap-5">
+              <div>
+                <label for="fullName" class="block text-cream/80 text-sm font-medium mb-2">
+                  Full Name <span class="text-gold">*</span>
+                </label>
+                <div class="relative">
+                  <i data-lucide="user" class="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-cream/40 pointer-events-none"></i>
+                  <input type="text" id="fullName" name="fullName" required
+                         placeholder="e.g. Adaeze Okafor"
+                         class="form-input w-full bg-navy/80 border border-cream/15 text-cream placeholder:text-cream/30 text-sm rounded-xl pl-11 pr-4 py-3.5 focus:outline-none focus:border-gold focus:ring-2 focus:ring-gold/20 transition-all duration-200" />
+                </div>
+                <p class="error-msg hidden text-red-400 text-xs mt-1.5">Please enter your name.</p>
+              </div>
+
+              <div>
+                <label for="phone" class="block text-cream/80 text-sm font-medium mb-2">
+                  Phone / WhatsApp <span class="text-gold">*</span>
+                </label>
+                <div class="relative">
+                  <i data-lucide="phone" class="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-cream/40 pointer-events-none"></i>
+                  <input type="tel" id="phone" name="phone" required
+                         placeholder="e.g. 0812 169 7167"
+                         class="form-input w-full bg-navy/80 border border-cream/15 text-cream placeholder:text-cream/30 text-sm rounded-xl pl-11 pr-4 py-3.5 focus:outline-none focus:border-gold focus:ring-2 focus:ring-gold/20 transition-all duration-200" />
+                </div>
+                <p class="error-msg hidden text-red-400 text-xs mt-1.5">Please enter a valid phone number.</p>
+              </div>
+            </div>
+
+            <!-- Row 2: Event Date + Event Type -->
+            <div class="grid sm:grid-cols-2 gap-5">
+              <div>
+                <label for="eventDate" class="block text-cream/80 text-sm font-medium mb-2">
+                  Event Date <span class="text-gold">*</span>
+                </label>
+                <div class="relative">
+                  <i data-lucide="calendar" class="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-cream/40 pointer-events-none"></i>
+                  <input type="date" id="eventDate" name="eventDate" required
+                         class="form-input w-full bg-navy/80 border border-cream/15 text-cream text-sm rounded-xl pl-11 pr-4 py-3.5 focus:outline-none focus:border-gold focus:ring-2 focus:ring-gold/20 transition-all duration-200 [color-scheme:dark]" />
+                </div>
+                <p class="error-msg hidden text-red-400 text-xs mt-1.5">Please select a future event date.</p>
+              </div>
+
+              <div>
+                <label for="eventType" class="block text-cream/80 text-sm font-medium mb-2">
+                  Event Type <span class="text-gold">*</span>
+                </label>
+                <div class="relative">
+                  <i data-lucide="party-popper" class="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-cream/40 pointer-events-none z-10"></i>
+                  <select id="eventType" name="eventType" required
+                          class="form-input w-full bg-navy/80 border border-cream/15 text-cream text-sm rounded-xl pl-11 pr-10 py-3.5 focus:outline-none focus:border-gold focus:ring-2 focus:ring-gold/20 transition-all duration-200 appearance-none cursor-pointer">
+                    <option value="" disabled selected>Select an event type</option>
+                    <option value="Wedding">Wedding</option>
+                    <option value="Birthday Party">Birthday Party</option>
+                    <option value="Corporate Conference">Corporate Conference</option>
+                    <option value="Seminar / Workshop">Seminar / Workshop</option>
+                    <option value="Board Meeting">Board Meeting</option>
+                    <option value="Cocktail / Reception">Cocktail / Reception</option>
+                    <option value="Anniversary">Anniversary</option>
+                    <option value="Other">Other</option>
+                  </select>
+                  <i data-lucide="chevron-down" class="absolute right-4 top-1/2 -translate-y-1/2 w-4 h-4 text-cream/40 pointer-events-none"></i>
+                </div>
+                <p class="error-msg hidden text-red-400 text-xs mt-1.5">Please select an event type.</p>
+              </div>
+            </div>
+
+            <!-- Row 3: Guest Count + Preferred Space -->
+            <div class="grid sm:grid-cols-2 gap-5">
+              <div>
+                <label for="guestCount" class="block text-cream/80 text-sm font-medium mb-2">
+                  Estimated Guests <span class="text-gold">*</span>
+                </label>
+                <div class="relative">
+                  <i data-lucide="users" class="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-cream/40 pointer-events-none"></i>
+                  <input type="number" id="guestCount" name="guestCount" required min="1" max="1000"
+                         placeholder="e.g. 250"
+                         class="form-input w-full bg-navy/80 border border-cream/15 text-cream placeholder:text-cream/30 text-sm rounded-xl pl-11 pr-4 py-3.5 focus:outline-none focus:border-gold focus:ring-2 focus:ring-gold/20 transition-all duration-200" />
+                </div>
+                <p class="error-msg hidden text-red-400 text-xs mt-1.5">Please enter a guest count between 1 and 1,000.</p>
+              </div>
+
+              <div>
+                <label for="preferredSpace" class="block text-cream/80 text-sm font-medium mb-2">
+                  Preferred Space <span class="text-gold">*</span>
+                </label>
+                <div class="relative">
+                  <i data-lucide="building-2" class="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-cream/40 pointer-events-none z-10"></i>
+                  <select id="preferredSpace" name="preferredSpace" required
+                          class="form-input w-full bg-navy/80 border border-cream/15 text-cream text-sm rounded-xl pl-11 pr-10 py-3.5 focus:outline-none focus:border-gold focus:ring-2 focus:ring-gold/20 transition-all duration-200 appearance-none cursor-pointer">
+                    <option value="" disabled selected>Select a space</option>
+                    <option value="Main Hall + VIP Gallery">Main Hall + VIP Gallery</option>
+                    <option value="Outdoor Space">Outdoor Space</option>
+                    <option value="Conference Room">Conference Room</option>
+                    <option value="Executive Meeting Room">Executive Meeting Room</option>
+                    <option value="Combined / Custom Layout">Combined / Custom Layout</option>
+                  </select>
+                  <i data-lucide="chevron-down" class="absolute right-4 top-1/2 -translate-y-1/2 w-4 h-4 text-cream/40 pointer-events-none"></i>
+                </div>
+                <p class="error-msg hidden text-red-400 text-xs mt-1.5">Please select a preferred space.</p>
+              </div>
+            </div>
+
+            <!-- Row 4: Catering Needs -->
+            <div>
+              <label for="cateringNeeds" class="block text-cream/80 text-sm font-medium mb-2">
+                Catering Needs
+              </label>
+              <div class="relative">
+                <i data-lucide="chef-hat" class="absolute left-4 top-4 w-4 h-4 text-cream/40 pointer-events-none"></i>
+                <textarea id="cateringNeeds" name="cateringNeeds" rows="3"
+                          placeholder="e.g. Jollof rice + grilled chicken for 250 guests, plus a small chops station..."
+                          class="form-input w-full bg-navy/80 border border-cream/15 text-cream placeholder:text-cream/30 text-sm rounded-xl pl-11 pr-4 py-3.5 focus:outline-none focus:border-gold focus:ring-2 focus:ring-gold/20 transition-all duration-200 resize-none"></textarea>
+              </div>
+            </div>
+
+            <!-- Submit Button -->
+            <button type="submit"
+                    class="w-full inline-flex items-center justify-center gap-2 bg-gold text-navy font-bold text-base px-8 py-4 rounded-full hover:bg-[#c5a22e] transition-all duration-300 shadow-xl shadow-gold/25 btn-shimmer">
+              <i data-lucide="send" class="w-5 h-5"></i>
+              <span>Send Request via WhatsApp</span>
+            </button>
+
+            <!-- Micro-trust line -->
+            <p class="text-center text-cream/40 text-xs flex items-center justify-center gap-1.5">
+              <i data-lucide="shield-check" class="w-3.5 h-3.5 text-gold"></i>
+              <span>Your details stay private — we reply within 24 hours.</span>
+            </p>
+          </form>
+        </div>
+
+        <!-- ============ RIGHT: CONTACT INFO + MAP (2/5 columns) ============ -->
+        <div class="lg:col-span-2 space-y-5">
+
+          <!-- Contact Quick Cards -->
+          <div class="bg-navy/60 border border-gold/15 rounded-3xl p-6 sm:p-7 backdrop-blur-sm">
+
+            <h3 class="font-serif text-xl font-bold text-cream mb-5">Prefer to Talk?</h3>
+
+            <div class="space-y-4">
+
+              <!-- Phone 1 -->
+              <a href="tel:+2348121697167" class="flex items-center gap-3 group">
+                <div class="w-10 h-10 flex-shrink-0 flex items-center justify-center rounded-full bg-gold/10 text-gold group-hover:bg-gold group-hover:text-navy transition-all duration-300">
+                  <i data-lucide="phone" class="w-4 h-4"></i>
+                </div>
+                <div>
+                  <p class="text-cream font-semibold text-sm group-hover:text-gold transition-colors">+234 812 169 7167</p>
+                  <p class="text-cream/50 text-xs">Primary · WhatsApp</p>
+                </div>
+              </a>
+
+              <!-- Phone 2 -->
+              <a href="tel:+2347068624629" class="flex items-center gap-3 group">
+                <div class="w-10 h-10 flex-shrink-0 flex items-center justify-center rounded-full bg-gold/10 text-gold group-hover:bg-gold group-hover:text-navy transition-all duration-300">
+                  <i data-lucide="phone" class="w-4 h-4"></i>
+                </div>
+                <div>
+                  <p class="text-cream font-semibold text-sm group-hover:text-gold transition-colors">0706 862 4629</p>
+                  <p class="text-cream/50 text-xs">Secondary line</p>
+                </div>
+              </a>
+
+              <!-- Phone 3 -->
+              <a href="tel:+2347048683853" class="flex items-center gap-3 group">
+                <div class="w-10 h-10 flex-shrink-0 flex items-center justify-center rounded-full bg-gold/10 text-gold group-hover:bg-gold group-hover:text-navy transition-all duration-300">
+                  <i data-lucide="phone" class="w-4 h-4"></i>
+                </div>
+                <div>
+                  <p class="text-cream font-semibold text-sm group-hover:text-gold transition-colors">0704 868 3853</p>
+                  <p class="text-cream/50 text-xs">Secondary line</p>
+                </div>
+              </a>
+
+              <!-- Email -->
+              <a href="mailto:waterfallsevent@gmail.com" class="flex items-center gap-3 group">
+                <div class="w-10 h-10 flex-shrink-0 flex items-center justify-center rounded-full bg-gold/10 text-gold group-hover:bg-gold group-hover:text-navy transition-all duration-300">
+                  <i data-lucide="mail" class="w-4 h-4"></i>
+                </div>
+                <div class="min-w-0">
+                  <p class="text-cream font-semibold text-sm group-hover:text-gold transition-colors truncate">waterfallsevent@gmail.com</p>
+                  <p class="text-cream/50 text-xs">Email us</p>
+                </div>
+              </a>
+
+              <!-- Instagram -->
+              <a href="https://instagram.com/waterfallseventcenter" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3 group">
+                <div class="w-10 h-10 flex-shrink-0 flex items-center justify-center rounded-full bg-gold/10 text-gold group-hover:bg-gold group-hover:text-navy transition-all duration-300">
+                  <i data-lucide="instagram" class="w-4 h-4"></i>
+                </div>
+                <div>
+                  <p class="text-cream font-semibold text-sm group-hover:text-gold transition-colors">@waterfallseventcenter</p>
+                  <p class="text-cream/50 text-xs">Follow us</p>
+                </div>
+              </a>
+
+              <!-- Address -->
+              <div class="flex items-start gap-3 pt-3 border-t border-cream/10">
+                <div class="w-10 h-10 flex-shrink-0 flex items-center justify-center rounded-full bg-gold/10 text-gold mt-0.5">
+                  <i data-lucide="map-pin" class="w-4 h-4"></i>
+                </div>
+                <div>
+                  <p class="text-cream font-semibold text-sm leading-snug">33 Billings Way, Oregun</p>
+                  <p class="text-cream/50 text-xs leading-snug">Ikeja 101233, Lagos, Nigeria</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Embedded Google Map -->
+          <div class="bg-navy/60 border border-gold/15 rounded-3xl overflow-hidden backdrop-blur-sm">
+            <div class="px-6 pt-5 pb-4 flex items-center justify-between">
+              <p class="text-cream font-semibold text-sm flex items-center gap-2">
+                <i data-lucide="navigation" class="w-4 h-4 text-gold"></i>
+                Find Us
+              </p>
+              <a href="https://www.google.com/maps/search/?api=1&query=33+Billings+Way,+Oregun,+Ikeja+101233,+Lagos" 
+                 target="_blank" rel="noopener noreferrer"
+                 class="text-gold text-xs font-semibold hover:underline flex items-center gap-1">
+                Directions
+                <i data-lucide="arrow-up-right" class="w-3 h-3"></i>
+              </a>
+            </div>
+            <div class="relative w-full h-64 sm:h-72 bg-navy/80">
+              <iframe 
+                src="https://www.google.com/maps?q=33+Billings+Way,+Oregun,+Ikeja+101233,+Lagos&output=embed"
+                width="100%" 
+                height="100%" 
+                style="border:0; filter: grayscale(15%) contrast(1.05);"
+                allowfullscreen="" 
+                loading="lazy" 
+                referrerpolicy="no-referrer-when-downgrade"
+                title="WaterFalls Event Center location map — 33 Billings Way, Oregun, Ikeja, Lagos">
+              </iframe>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       SECTION 7: LUXURY FOOTER
+       ============================================================ -->
+  <footer class="relative bg-navy border-t border-gold/15 overflow-hidden">
+
+    <!-- Top gold hairline accent -->
+    <div class="h-1 w-full bg-gradient-to-r from-transparent via-gold to-transparent opacity-60"></div>
+
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 pt-16 pb-10">
+
+      <!-- ============ MAIN FOOTER GRID ============ -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-8 mb-14">
+
+        <!-- Column 1: Brand -->
+        <div class="lg:col-span-1">
+          <a href="#" class="inline-flex flex-col leading-tight mb-5 group">
+            <span class="font-serif text-2xl font-bold text-cream tracking-tight">
+              WaterFalls<span class="text-gold">.</span>
+            </span>
+            <span class="text-[10px] uppercase tracking-[0.25em] text-gold/80 font-medium mt-1">
+              Event Center & Kitchen
+            </span>
+          </a>
+          <p class="text-cream/60 text-sm leading-relaxed mb-5">
+            Premier indoor & outdoor event venue and culinary kitchen in the heart of Ikeja, Lagos.
+            Where elegance meets celebration.
+          </p>
+
+          <!-- Google rating mini badge -->
+          <div class="inline-flex items-center gap-2 bg-navy/80 border border-gold/20 rounded-full px-3 py-1.5">
+            <div class="flex text-gold">
+              <i data-lucide="star" class="w-3 h-3 fill-gold"></i>
+              <i data-lucide="star" class="w-3 h-3 fill-gold"></i>
+              <i data-lucide="star" class="w-3 h-3 fill-gold"></i>
+              <i data-lucide="star" class="w-3 h-3 fill-gold"></i>
+              <i data-lucide="star-half" class="w-3 h-3 fill-gold"></i>
+            </div>
+            <span class="text-cream text-xs font-semibold">4.5</span>
+            <span class="text-cream/50 text-[11px]">· 188+ reviews</span>
+          </div>
+        </div>
+
+        <!-- Column 2: Quick Links -->
+        <div>
+          <h4 class="font-serif text-base font-bold text-cream mb-5 tracking-wide">Explore</h4>
+          <ul class="space-y-3">
+            <li><a href="#about" class="footer-link text-cream/60 hover:text-gold text-sm transition-colors duration-200 inline-flex items-center gap-1.5"><i data-lucide="chevron-right" class="w-3 h-3 text-gold/50"></i> About Us</a></li>
+            <li><a href="#venues" class="footer-link text-cream/60 hover:text-gold text-sm transition-colors duration-200 inline-flex items-center gap-1.5"><i data-lucide="chevron-right" class="w-3 h-3 text-gold/50"></i> Venues & Capacities</a></li>
+            <li><a href="#catering" class="footer-link text-cream/60 hover:text-gold text-sm transition-colors duration-200 inline-flex items-center gap-1.5"><i data-lucide="chevron-right" class="w-3 h-3 text-gold/50"></i> Catering Menus</a></li>
+            <li><a href="#gallery" class="footer-link text-cream/60 hover:text-gold text-sm transition-colors duration-200 inline-flex items-center gap-1.5"><i data-lucide="chevron-right" class="w-3 h-3 text-gold/50"></i> Gallery</a></li>
+            <li><a href="#booking" class="footer-link text-cream/60 hover:text-gold text-sm transition-colors duration-200 inline-flex items-center gap-1.5"><i data-lucide="chevron-right" class="w-3 h-3 text-gold/50"></i> Check Availability</a></li>
+          </ul>
+        </div>
+
+        <!-- Column 3: Contact -->
+        <div>
+          <h4 class="font-serif text-base font-bold text-cream mb-5 tracking-wide">Contact</h4>
+          <ul class="space-y-3">
+
+            <!-- Address -->
+            <li class="flex items-start gap-2.5">
+              <i data-lucide="map-pin" class="w-4 h-4 text-gold flex-shrink-0 mt-0.5"></i>
+              <span class="text-cream/60 text-sm leading-snug">
+                33 Billings Way, Oregun<br>Ikeja 101233, Lagos
+              </span>
+            </li>
+
+            <!-- Phone 1 -->
+            <li>
+              <a href="tel:+2348121697167" class="footer-link flex items-center gap-2.5 text-cream/60 hover:text-gold text-sm transition-colors duration-200 group">
+                <i data-lucide="phone" class="w-4 h-4 text-gold flex-shrink-0"></i>
+                <span>+234 812 169 7167</span>
+              </a>
+            </li>
+
+            <!-- Phone 2 -->
+            <li>
+              <a href="tel:+2347068624629" class="footer-link flex items-center gap-2.5 text-cream/60 hover:text-gold text-sm transition-colors duration-200 group">
+                <i data-lucide="phone" class="w-4 h-4 text-gold flex-shrink-0"></i>
+                <span>0706 862 4629</span>
+              </a>
+            </li>
+
+            <!-- Phone 3 -->
+            <li>
+              <a href="tel:+2347048683853" class="footer-link flex items-center gap-2.5 text-cream/60 hover:text-gold text-sm transition-colors duration-200 group">
+                <i data-lucide="phone" class="w-4 h-4 text-gold flex-shrink-0"></i>
+                <span>0704 868 3853</span>
+              </a>
+            </li>
+
+            <!-- Email -->
+            <li>
+              <a href="mailto:waterfallsevent@gmail.com" class="footer-link flex items-center gap-2.5 text-cream/60 hover:text-gold text-sm transition-colors duration-200 group">
+                <i data-lucide="mail" class="w-4 h-4 text-gold flex-shrink-0"></i>
+                <span class="break-all">waterfallsevent@gmail.com</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Column 4: Social + CTA -->
+        <div>
+          <h4 class="font-serif text-base font-bold text-cream mb-5 tracking-wide">Connect</h4>
+
+          <!-- Instagram -->
+          <a href="https://instagram.com/waterfallseventcenter" 
+             target="_blank" rel="noopener noreferrer"
+             class="inline-flex items-center gap-2.5 text-cream/60 hover:text-gold text-sm transition-colors duration-200 mb-6 group">
+            <span class="w-9 h-9 flex items-center justify-center rounded-full bg-gold/10 text-gold group-hover:bg-gold group-hover:text-navy transition-all duration-300">
+              <i data-lucide="instagram" class="w-4 h-4"></i>
+            </span>
+            <span>@waterfallseventcenter</span>
+          </a>
+
+          <!-- WhatsApp quick-chat inline -->
+          <a href="https://wa.me/2348121697167?text=Hello%20WaterFalls%2C%20I%27d%20like%20to%20enquire%20about%20booking%20your%20venue." 
+             target="_blank" rel="noopener noreferrer"
+             class="inline-flex items-center gap-2.5 text-cream/60 hover:text-gold text-sm transition-colors duration-200 mb-6 group">
+            <span class="w-9 h-9 flex items-center justify-center rounded-full bg-gold/10 text-gold group-hover:bg-gold group-hover:text-navy transition-all duration-300">
+              <i data-lucide="message-circle" class="w-4 h-4"></i>
+            </span>
+            <span>WhatsApp Us</span>
+          </a>
+
+          <!-- Book CTA -->
+          <div>
+            <a href="#booking" 
+               class="inline-flex items-center gap-2 bg-gold text-navy font-semibold text-sm px-5 py-3 rounded-full hover:bg-[#c5a22e] transition-all duration-300 shadow-lg shadow-gold/20">
+              <span>Book Your Event</span>
+              <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- ============ BOTTOM BAR ============ -->
+      <div class="pt-8 border-t border-cream/10 flex flex-col md:flex-row items-center justify-between gap-4">
+        <p class="text-cream/40 text-xs text-center md:text-left">
+          © <span id="currentYear">2025</span> WaterFalls Event Center & Kitchen. All rights reserved.
+        </p>
+        <p class="text-cream/30 text-xs text-center md:text-right flex items-center gap-1.5">
+          <i data-lucide="map-pin" class="w-3 h-3 text-gold/60"></i>
+          Proudly serving Ikeja & Greater Lagos
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ============================================================
+       FLOATING WHATSAPP QUICK-CHAT BUTTON
+       ============================================================ -->
+  <a href="https://wa.me/2348121697167?text=Hello%20WaterFalls%2C%20I%27d%20like%20to%20enquire%20about%20booking%20your%20venue." 
+     target="_blank" 
+     rel="noopener noreferrer"
+     id="whatsappFloat"
+     aria-label="Chat with WaterFalls on WhatsApp"
+     class="fixed bottom-5 right-5 z-40 group flex items-center gap-3 bg-[#25D366] hover:bg-[#1ebe5b] text-white font-semibold text-sm pl-4 pr-5 py-3.5 rounded-full shadow-2xl shadow-black/30 transition-all duration-300 hover:scale-105">
+    
+    <!-- WhatsApp SVG (official mark, not Lucide — more recognizable) -->
+    <svg class="w-6 h-6 flex-shrink-0" viewBox="0 0 32 32" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <path d="M19.11 17.205c-.372 0-1.088 1.39-1.518 1.39a.63.63 0 0 1-.315-.1c-.802-.402-1.504-.817-2.163-1.447-.545-.516-1.146-1.29-1.46-1.963a.426.426 0 0 1-.073-.215c0-.33.99-.945.99-1.49 0-.143-.73-2.09-.832-2.335-.143-.372-.214-.487-.6-.487-.187 0-.36-.043-.53-.043-.302 0-.53.115-.746.315-.688.645-1.032 1.318-1.06 2.264v.114c-.015.99.472 1.977 1.017 2.78 1.23 1.82 2.506 3.41 4.554 4.34.616.287 2.035.888 2.722.888.817 0 2.15-.515 2.478-1.318.13-.33.244-.73.244-1.088 0-.058-.016-.144-.016-.23-.086-.087-.688-.402-.745-.43zm-3.4 8.75c-1.776 0-3.522-.515-5.02-1.463l-3.5.918.938-3.41c-1.06-1.55-1.65-3.41-1.65-5.31 0-5.19 4.22-9.41 9.41-9.41 5.19 0 9.41 4.22 9.41 9.41s-4.22 9.41-9.41 9.41zm0-20.54c-6.14 0-11.13 4.99-11.13 11.13 0 1.96.52 3.88 1.5 5.55L4.5 26.7l4.5-1.18c1.61.88 3.43 1.34 5.31 1.34 6.14 0 11.13-4.99 11.13-11.13S21.85 5.42 15.71 5.42z"/>
+    </svg>
+
+    <span class="hidden sm:inline">Chat on WhatsApp</span>
+    <!-- Pulsing dot on mobile to draw attention -->
+    <span class="sm:hidden absolute -top-1 -right-1 w-3 h-3 bg-red-500 rounded-full animate-ping"></span>
+    <span class="sm:hidden absolute -top-1 -right-1 w-3 h-3 bg-red-500 rounded-full"></span>
+  </a>
+
+  <!-- ============================================================
+       VANILLA JS: MOBILE MENU + LUCIDE INITIALIZATION
+       ============================================================ -->
+  <script>
+    (function() {
+      lucide.createIcons();
+
+      /* ---------- MOBILE MENU ---------- */
+      const menuToggle = document.getElementById('menuToggle');
+      const menuClose = document.getElementById('menuClose');
+      const mobileMenu = document.getElementById('mobileMenu');
+      const menuOverlay = document.getElementById('menuOverlay');
+      const mobileLinks = document.querySelectorAll('.mobile-link');
+
+      function openMenu() {
+        mobileMenu.classList.add('open');
+        menuOverlay.classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+      }
+      function closeMenu() {
+        mobileMenu.classList.remove('open');
+        menuOverlay.classList.add('hidden');
+        document.body.style.overflow = '';
+      }
+      if (menuToggle) menuToggle.addEventListener('click', openMenu);
+      if (menuClose) menuClose.addEventListener('click', closeMenu);
+      if (menuOverlay) menuOverlay.addEventListener('click', closeMenu);
+      mobileLinks.forEach(link => link.addEventListener('click', closeMenu));
+      const mobileCTA = mobileMenu.querySelector('a[href="#booking"]');
+      if (mobileCTA) mobileCTA.addEventListener('click', closeMenu);
+      document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape') {
+          if (mobileMenu.classList.contains('open')) closeMenu();
+          const lb = document.getElementById('lightbox');
+          if (lb && !lb.classList.contains('hidden')) {
+            lb.classList.add('hidden');
+            lb.classList.remove('flex');
+            document.body.style.overflow = '';
+          }
+        }
+      });
+
+      /* ---------- VENUE FILTER TABS ---------- */
+      const filterButtons = document.querySelectorAll('.venue-filter-btn');
+      const venueCards = document.querySelectorAll('.venue-card');
+      const emptyState = document.getElementById('venueEmptyState');
+
+      function applyFilter(filter) {
+        let visibleCount = 0;
+        venueCards.forEach(card => {
+          const categories = (card.dataset.category || '').split(' ');
+          const matches = filter === 'all' || categories.includes(filter);
+          if (matches) {
+            card.classList.remove('hidden');
+            visibleCount++;
+            card.style.animation = 'none';
+            card.offsetHeight;
+            card.style.animation = 'fadeInUp 0.4s ease forwards';
+          } else {
+            card.classList.add('hidden');
+          }
+        });
+        if (emptyState) emptyState.classList.toggle('hidden', visibleCount > 0);
+        filterButtons.forEach(btn => {
+          const isActive = btn.dataset.filter === filter;
+          btn.setAttribute('aria-selected', isActive ? 'true' : 'false');
+          if (isActive) {
+            btn.classList.add('bg-navy', 'text-cream', 'active');
+            btn.classList.remove('bg-white', 'text-navy', 'hover:border-gold/50', 'hover:bg-gold/5');
+          } else {
+            btn.classList.remove('bg-navy', 'text-cream', 'active');
+            btn.classList.add('bg-white', 'text-navy', 'hover:border-gold/50', 'hover:bg-gold/5');
+          }
+        });
+      }
+      filterButtons.forEach(btn => btn.addEventListener('click', () => applyFilter(btn.dataset.filter)));
+
+      /* ---------- INQUIRE BUTTON → PRE-SELECT SPACE ---------- */
+      const inquireButtons = document.querySelectorAll('.inquire-btn');
+      inquireButtons.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const space = btn.dataset.space;
+          try { sessionStorage.setItem('waterfalls_selected_space', space); } catch (e) {}
+          const spaceSelect = document.getElementById('preferredSpace');
+          if (spaceSelect) {
+            spaceSelect.value = space;
+            spaceSelect.classList.add('ring-2', 'ring-gold');
+            setTimeout(() => spaceSelect.classList.remove('ring-2', 'ring-gold'), 1600);
+          }
+          const bookingSection = document.getElementById('booking');
+          if (bookingSection) bookingSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          document.dispatchEvent(new CustomEvent('spaceSelected', { detail: { space } }));
+        });
+      });
+
+      /* ---------- RESTORE PRE-SELECTED SPACE ON PAGE LOAD ---------- */
+      // If the user clicked "Inquire" on a venue card in Section 3, pre-fill the dropdown
+      try {
+        const savedSpace = sessionStorage.getItem('waterfalls_selected_space');
+        const spaceSelect = document.getElementById('preferredSpace');
+        if (savedSpace && spaceSelect) {
+          // Verify the option exists before setting
+          const optionExists = Array.from(spaceSelect.options).some(o => o.value === savedSpace);
+          if (optionExists) {
+            spaceSelect.value = savedSpace;
+            spaceSelect.classList.add('ring-2', 'ring-gold');
+            setTimeout(() => spaceSelect.classList.remove('ring-2', 'ring-gold'), 2000);
+          }
+        }
+      } catch (e) { /* storage may be blocked */ }
+
+      /* ---------- GALLERY LIGHTBOX ---------- */
+      const galleryItems = document.querySelectorAll('.gallery-item');
+      const lightbox = document.getElementById('lightbox');
+      const lightboxImage = document.getElementById('lightboxImage');
+      const lightboxCaption = document.getElementById('lightboxCaption');
+      const lightboxClose = document.getElementById('lightboxClose');
+
+      function openLightbox(src, caption) {
+        if (!lightbox) return;
+        lightboxImage.src = src;
+        lightboxImage.alt = caption || 'Gallery image';
+        lightboxCaption.textContent = caption || '';
+        lightbox.classList.remove('hidden');
+        lightbox.classList.add('flex');
+        document.body.style.overflow = 'hidden';
+        lucide.createIcons();
+      }
+      function closeLightbox() {
+        if (!lightbox) return;
+        lightbox.classList.add('hidden');
+        lightbox.classList.remove('flex');
+        lightboxImage.src = '';
+        document.body.style.overflow = '';
+      }
+      galleryItems.forEach(item => {
+        item.addEventListener('click', () => {
+          const img = item.querySelector('img');
+          const caption = item.querySelector('figcaption span');
+          if (img) openLightbox(img.src, caption ? caption.textContent : '');
+        });
+      });
+      if (lightboxClose) lightboxClose.addEventListener('click', closeLightbox);
+      if (lightbox) lightbox.addEventListener('click', (e) => {
+        if (e.target === lightbox) closeLightbox();
+      });
+
+      /* ---------- QUOTE FORM → PRE-FILLED WHATSAPP ---------- */
+      const form = document.getElementById('quoteForm');
+      const WA_NUMBER = '2348121697167'; // No plus, no spaces
+
+      // Set minimum event date to today (prevent past dates)
+      const dateInput = document.getElementById('eventDate');
+      if (dateInput) {
+        const today = new Date();
+        const yyyy = today.getFullYear();
+        const mm = String(today.getMonth() + 1).padStart(2, '0');
+        const dd = String(today.getDate()).padStart(2, '0');
+        dateInput.min = `${yyyy}-${mm}-${dd}`;
+      }
+
+      // Helper: toggle field error state
+      function setFieldError(field, hasError) {
+        if (!field) return;
+        const group = field.closest('div')?.parentElement;
+        const errEl = group ? group.querySelector('.error-msg') : null;
+        if (hasError) {
+          field.classList.add('border-red-400/70', 'ring-2', 'ring-red-400/20');
+          field.classList.remove('border-cream/15', 'border-gold');
+          if (errEl) errEl.classList.remove('hidden');
+        } else {
+          field.classList.remove('border-red-400/70', 'ring-2', 'ring-red-400/20');
+          field.classList.add('border-cream/15');
+          if (errEl) errEl.classList.add('hidden');
+        }
+      }
+
+      // Clear error state on user input
+      if (form) {
+        form.querySelectorAll('input, select, textarea').forEach(field => {
+          field.addEventListener('input', () => setFieldError(field, false));
+          field.addEventListener('change', () => setFieldError(field, false));
+        });
+      }
+
+      // Validate + build WhatsApp message
+      if (form) {
+        form.addEventListener('submit', function(e) {
+          e.preventDefault();
+
+          const fullName = document.getElementById('fullName');
+          const phone = document.getElementById('phone');
+          const eventDate = document.getElementById('eventDate');
+          const eventType = document.getElementById('eventType');
+          const guestCount = document.getElementById('guestCount');
+          const preferredSpace = document.getElementById('preferredSpace');
+          const cateringNeeds = document.getElementById('cateringNeeds');
+
+          let valid = true;
+
+          // Name
+          if (!fullName.value.trim() || fullName.value.trim().length < 2) {
+            setFieldError(fullName, true); valid = false;
+          }
+          // Phone — at least 10 digits (allows +234, 0XX, spaces)
+          const phoneDigits = phone.value.replace(/\D/g, '');
+          if (phoneDigits.length < 10) {
+            setFieldError(phone, true); valid = false;
+          }
+          // Event date — must be today or later
+          if (!eventDate.value) {
+            setFieldError(eventDate, true); valid = false;
+          } else {
+            const selected = new Date(eventDate.value + 'T00:00:00');
+            const today = new Date();
+            today.setHours(0,0,0,0);
+            if (selected < today) {
+              setFieldError(eventDate, true); valid = false;
+            }
+          }
+          // Event type
+          if (!eventType.value) { setFieldError(eventType, true); valid = false; }
+          // Guest count
+          const guestNum = parseInt(guestCount.value, 10);
+          if (!guestCount.value || isNaN(guestNum) || guestNum < 1 || guestNum > 1000) {
+            setFieldError(guestCount, true); valid = false;
+          }
+          // Preferred space
+          if (!preferredSpace.value) { setFieldError(preferredSpace, true); valid = false; }
+
+          if (!valid) {
+            // Focus first invalid field
+            const firstInvalid = form.querySelector('.border-red-400\\/70');
+            if (firstInvalid) firstInvalid.focus();
+            return;
+          }
+
+          // Format date nicely (e.g. Fri, 14 Mar 2025)
+          const dateObj = new Date(eventDate.value + 'T00:00:00');
+          const formattedDate = dateObj.toLocaleDateString('en-GB', {
+            weekday: 'short', day: 'numeric', month: 'short', year: 'numeric'
+          });
+
+          // Build the WhatsApp message
+          const lines = [
+            `Hello WaterFalls Event Center,`,
+            ``,
+            `I'd like to check availability and request a quote for my event:`,
+            ``,
+            `*Name:* ${fullName.value.trim()}`,
+            `*Phone:* ${phone.value.trim()}`,
+            `*Event Date:* ${formattedDate}`,
+            `*Event Type:* ${eventType.value}`,
+            `*Guests:* ${guestNum}`,
+            `*Preferred Space:* ${preferredSpace.value}`
+          ];
+
+          if (cateringNeeds.value.trim()) {
+            lines.push(`*Catering Needs:* ${cateringNeeds.value.trim()}`);
+          }
+
+          lines.push(``, `Please let me know if this date is available and share a quote. Thank you!`);
+
+          const message = lines.join('\n');
+          const waURL = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(message)}`;
+
+          // Open WhatsApp in new tab
+          window.open(waURL, '_blank', 'noopener,noreferrer');
+
+          // Provide visual confirmation (temporary button state)
+          const submitBtn = form.querySelector('button[type="submit"]');
+          if (submitBtn) {
+            const originalHTML = submitBtn.innerHTML;
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = `
+              <svg class="w-5 h-5 animate-spin" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"></path>
+              </svg>
+              <span>Opening WhatsApp...</span>
+            `;
+            setTimeout(() => {
+              submitBtn.disabled = false;
+              submitBtn.innerHTML = originalHTML;
+              lucide.createIcons();
+            }, 2200);
+          }
+
+          // Clear sessionStorage space selection now that it's been used
+          try { sessionStorage.removeItem('waterfalls_selected_space'); } catch (e) {}
+        });
+      }
+
+      /* ---------- KEYFRAME INJECTION ---------- */
+      const styleSheet = document.createElement('style');
+      styleSheet.textContent = `
+        @keyframes fadeInUp {
+          from { opacity: 0; transform: translateY(12px); }
+          to { opacity: 1; transform: translateY(0); }
+        }
+      `;
+      document.head.appendChild(styleSheet);
+
+      window.addEventListener('load', function() { lucide.createIcons(); });
+
+    // Final icon render (all icons across the page including footer & float)
+    lucide.createIcons();
+
+    // Auto-update copyright year
+    (function() {
+      const yearEl = document.getElementById('currentYear');
+      if (yearEl) yearEl.textContent = new Date().getFullYear();
+    })();
+    })();
+  </script>
+</body>
+</html>
