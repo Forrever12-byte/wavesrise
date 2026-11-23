@@ -7,3 +7,7 @@
   --font-serif: "Playfair Display", serif;
   --font-sans: "Plus Jakarta Sans", sans-serif;
 }
+
+button {
+  cursor: pointer;
+}

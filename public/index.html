@@ -837,11 +837,9 @@
               </li>
             </ul>
 
-            <a href="#booking" 
-               class="inline-flex items-center justify-center gap-2 text-gold text-sm font-semibold border border-gold/40 hover:bg-gold hover:text-navy px-5 py-3 rounded-full transition-all duration-300">
-              Request Quote
-              <i data-lucide="arrow-right" class="w-4 h-4"></i>
-            </a>
+            <button data-package="Classic Celebration" data-guests="100–250" class="open-package-modal w-full inline-flex items-center justify-center gap-2 text-gold text-sm font-semibold border border-gold/40 hover:bg-gold hover:text-navy px-5 py-3 rounded-full transition-all duration-300">
+  Request Quote <i data-lucide="arrow-right" class="w-4 h-4"></i>
+</button>
           </div>
 
           <!-- Package 2: Signature (featured) -->
@@ -878,11 +876,9 @@
               </li>
             </ul>
 
-            <a href="#booking" 
-               class="inline-flex items-center justify-center gap-2 bg-gold text-navy text-sm font-bold px-5 py-3 rounded-full hover:bg-[#c5a22e] transition-all duration-300 shadow-lg shadow-gold/25">
-              Request Quote
-              <i data-lucide="arrow-right" class="w-4 h-4"></i>
-            </a>
+            <button data-package="Signature Affair" data-guests="250–500" class="open-package-modal w-full inline-flex items-center justify-center gap-2 bg-gold text-navy text-sm font-bold px-5 py-3 rounded-full hover:bg-[#c5a22e] transition-all duration-300 shadow-lg shadow-gold/25">
+  Request Quote <i data-lucide="arrow-right" class="w-4 h-4"></i>
+</button>
           </div>
 
           <!-- Package 3: Grand -->
@@ -914,12 +910,9 @@
               </li>
             </ul>
 
-            <a href="#booking" 
-               class="inline-flex items-center justify-center gap-2 text-gold text-sm font-semibold border border-gold/40 hover:bg-gold hover:text-navy px-5 py-3 rounded-full transition-all duration-300">
-              Request Quote
-              <i data-lucide="arrow-right" class="w-4 h-4"></i>
-            </a>
-          </div>
+            <button data-package="Grand Gala" data-guests="500+" class="open-package-modal w-full inline-flex items-center justify-center gap-2 text-gold text-sm font-semibold border border-gold/40 hover:bg-gold hover:text-navy px-5 py-3 rounded-full transition-all duration-300">
+  Request Quote <i data-lucide="arrow-right" class="w-4 h-4"></i>
+</button>
         </div>
       </div>
 
@@ -1689,6 +1682,87 @@
     </div>
   </footer>
 
+    <!-- ============================================================
+       CATERING PACKAGE QUOTE MODAL
+       ============================================================ -->
+  <div id="packageModal" class="fixed inset-0 z-[110] bg-navy/90 backdrop-blur-md hidden items-center justify-center p-4 sm:p-6 cursor-pointer overflow-y-auto">
+    
+    <!-- Modal Content -->
+    <div id="packageModalContent" class="relative bg-navy border border-gold/30 rounded-3xl w-full max-w-lg shadow-2xl overflow-hidden cursor-default my-auto">
+      
+      <!-- Top Gold Accent -->
+      <div class="h-1 w-full bg-gradient-to-r from-transparent via-gold to-transparent opacity-80"></div>
+
+      <!-- Header -->
+      <div class="px-6 sm:px-8 pt-8 pb-5 relative border-b border-cream/10">
+        <button id="closePackageModal" aria-label="Close modal" class="absolute top-5 right-5 p-2 text-cream/50 hover:text-gold transition-colors">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+        <p class="text-gold text-[10px] font-bold uppercase tracking-[0.2em] mb-1">Request Quote</p>
+        <h3 id="modalPackageName" class="font-serif text-2xl font-bold text-cream">Package Name</h3>
+        <p id="modalPackageGuests" class="text-cream/50 text-sm mt-1">Best for X guests</p>
+      </div>
+
+      <!-- Form -->
+      <div class="px-6 sm:px-8 py-6">
+        <form id="packageQuoteForm" novalidate class="space-y-4">
+          
+          <!-- Name & Phone -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="pkgName" class="block text-cream/80 text-xs font-medium mb-1.5">Full Name <span class="text-gold">*</span></label>
+              <div class="relative">
+                <i data-lucide="user" class="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-cream/40 pointer-events-none"></i>
+                <input type="text" id="pkgName" required placeholder="Adaeze Okafor" class="form-input w-full bg-navy/50 border border-cream/15 text-cream placeholder:text-cream/30 text-sm rounded-xl pl-10 pr-3 py-3 focus:outline-none focus:border-gold focus:ring-2 focus:ring-gold/20 transition-all" />
+              </div>
+              <p class="error-msg hidden text-red-400 text-[10px] mt-1">Name required.</p>
+            </div>
+            <div>
+              <label for="pkgPhone" class="block text-cream/80 text-xs font-medium mb-1.5">Phone / WhatsApp <span class="text-gold">*</span></label>
+              <div class="relative">
+                <i data-lucide="phone" class="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-cream/40 pointer-events-none"></i>
+                <input type="tel" id="pkgPhone" required placeholder="0812 169 7167" class="form-input w-full bg-navy/50 border border-cream/15 text-cream placeholder:text-cream/30 text-sm rounded-xl pl-10 pr-3 py-3 focus:outline-none focus:border-gold focus:ring-2 focus:ring-gold/20 transition-all" />
+              </div>
+              <p class="error-msg hidden text-red-400 text-[10px] mt-1">Valid phone required.</p>
+            </div>
+          </div>
+
+          <!-- Date & Guests -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="pkgDate" class="block text-cream/80 text-xs font-medium mb-1.5">Event Date <span class="text-gold">*</span></label>
+              <div class="relative">
+                <i data-lucide="calendar" class="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-cream/40 pointer-events-none"></i>
+                <input type="date" id="pkgDate" required class="form-input w-full bg-navy/50 border border-cream/15 text-cream text-sm rounded-xl pl-10 pr-3 py-3 focus:outline-none focus:border-gold focus:ring-2 focus:ring-gold/20 transition-all [color-scheme:dark]" />
+              </div>
+              <p class="error-msg hidden text-red-400 text-[10px] mt-1">Date required.</p>
+            </div>
+            <div>
+              <label for="pkgGuests" class="block text-cream/80 text-xs font-medium mb-1.5">Estimated Guests <span class="text-gold">*</span></label>
+              <div class="relative">
+                <i data-lucide="users" class="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-cream/40 pointer-events-none"></i>
+                <input type="number" id="pkgGuests" required min="1" max="2000" placeholder="e.g. 300" class="form-input w-full bg-navy/50 border border-cream/15 text-cream placeholder:text-cream/30 text-sm rounded-xl pl-10 pr-3 py-3 focus:outline-none focus:border-gold focus:ring-2 focus:ring-gold/20 transition-all" />
+              </div>
+              <p class="error-msg hidden text-red-400 text-[10px] mt-1">Guest count required.</p>
+            </div>
+          </div>
+
+          <!-- Notes -->
+          <div>
+            <label for="pkgNotes" class="block text-cream/80 text-xs font-medium mb-1.5">Special Requests (Optional)</label>
+            <textarea id="pkgNotes" rows="2" placeholder="Any dietary requirements or extra items?" class="form-input w-full bg-navy/50 border border-cream/15 text-cream placeholder:text-cream/30 text-sm rounded-xl px-4 py-3 focus:outline-none focus:border-gold focus:ring-2 focus:ring-gold/20 transition-all resize-none"></textarea>
+          </div>
+
+          <!-- Submit -->
+          <button type="submit" class="w-full mt-2 inline-flex items-center justify-center gap-2 bg-gold text-navy font-bold text-sm px-6 py-3.5 rounded-full hover:bg-[#c5a22e] transition-all duration-300 shadow-lg shadow-gold/20 btn-shimmer">
+            <i data-lucide="send" class="w-4 h-4"></i>
+            <span>Send via WhatsApp</span>
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
   <!-- ============================================================
        FLOATING WHATSAPP QUICK-CHAT BUTTON
        ============================================================ -->
@@ -2023,6 +2097,117 @@
       const yearEl = document.getElementById('currentYear');
       if (yearEl) yearEl.textContent = new Date().getFullYear();
     })();
+
+          /* ---------- CATERING PACKAGE MODAL LOGIC ---------- */
+      const packageModal = document.getElementById('packageModal');
+      const closePackageModalBtn = document.getElementById('closePackageModal');
+      const packageQuoteForm = document.getElementById('packageQuoteForm');
+      const modalPackageName = document.getElementById('modalPackageName');
+      const modalPackageGuests = document.getElementById('modalPackageGuests');
+      
+      let currentSelectedPackage = '';
+
+      // Open Modal
+      document.querySelectorAll('.open-package-modal').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          e.preventDefault();
+          const pkg = btn.dataset.package;
+          const guests = btn.dataset.guests;
+          currentSelectedPackage = pkg;
+
+          // Update Header text
+          modalPackageName.textContent = pkg;
+          modalPackageGuests.textContent = `Best for ${guests} guests`;
+
+          // Show modal
+          packageModal.classList.remove('hidden');
+          packageModal.classList.add('flex');
+          document.body.style.overflow = 'hidden';
+          lucide.createIcons();
+          
+          // Set min date on package form
+          const today = new Date().toISOString().split('T')[0];
+          document.getElementById('pkgDate').min = today;
+        });
+      });
+
+      // Close Modal
+      function closePackageModal() {
+        packageModal.classList.add('hidden');
+        packageModal.classList.remove('flex');
+        document.body.style.overflow = '';
+        packageQuoteForm.reset();
+        // Clear errors
+        packageQuoteForm.querySelectorAll('.error-msg').forEach(el => el.classList.add('hidden'));
+        packageQuoteForm.querySelectorAll('input, textarea').forEach(el => {
+          el.classList.remove('border-red-400/70', 'ring-2', 'ring-red-400/20');
+        });
+      }
+
+      if (closePackageModalBtn) closePackageModalBtn.addEventListener('click', closePackageModal);
+      if (packageModal) {
+        packageModal.addEventListener('click', (e) => {
+          if (e.target === packageModal) closePackageModal();
+        });
+      }
+
+      // Handle Package Form Submit
+      if (packageQuoteForm) {
+        packageQuoteForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          
+          const name = document.getElementById('pkgName');
+          const phone = document.getElementById('pkgPhone');
+          const date = document.getElementById('pkgDate');
+          const guests = document.getElementById('pkgGuests');
+          const notes = document.getElementById('pkgNotes');
+          
+          let valid = true;
+          
+          // Simple validation
+          if (!name.value.trim()) { name.classList.add('border-red-400/70'); valid = false; }
+          else { name.classList.remove('border-red-400/70'); }
+
+          const phoneDigits = phone.value.replace(/\D/g, '');
+          if (phoneDigits.length < 10) { phone.classList.add('border-red-400/70'); valid = false; }
+          else { phone.classList.remove('border-red-400/70'); }
+          
+          if (!date.value) { date.classList.add('border-red-400/70'); valid = false; }
+          else { date.classList.remove('border-red-400/70'); }
+          
+          if (!guests.value || guests.value < 1) { guests.classList.add('border-red-400/70'); valid = false; }
+          else { guests.classList.remove('border-red-400/70'); }
+
+          if (!valid) return;
+
+          // Format Date
+          const dateObj = new Date(date.value + 'T00:00:00');
+          const formattedDate = dateObj.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' });
+
+          // Build WhatsApp Message
+          const lines = [
+            `Hello WaterFalls Event Center,`,
+            ``,
+            `I'd like to request a quote for the *${currentSelectedPackage}* package:`,
+            ``,
+            `*Name:* ${name.value.trim()}`,
+            `*Phone:* ${phone.value.trim()}`,
+            `*Event Date:* ${formattedDate}`,
+            `*Guests:* ${guests.value}`
+          ];
+
+          if (notes.value.trim()) {
+            lines.push(`*Special Requests:* ${notes.value.trim()}`);
+          }
+
+          lines.push(``, `Please send me more details and pricing. Thank you!`);
+
+          const waURL = `https://wa.me/2348121697167?text=${encodeURIComponent(lines.join('\n'))}`;
+          window.open(waURL, '_blank', 'noopener,noreferrer');
+          
+          closePackageModal();
+        });
+      }
     })();
   </script>
 </body>
